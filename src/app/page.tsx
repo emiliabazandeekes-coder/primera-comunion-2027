@@ -14,28 +14,28 @@ const shortcuts = [
   {
     icon: BookOpen,
     title: "Nuestro Programa",
-    text: "Conoce la propuesta de catequesis.",
+    text: "Conoce nuestra propuesta de catequesis.",
     href: "#programa",
     tone: "yellow",
   },
   {
     icon: ShoppingBag,
     title: "Tienda",
-    text: "Adquiere el pack y otros materiales.",
+    text: "Descubre el pack y nuestros materiales.",
     href: "#tienda",
     tone: "peach",
   },
   {
     icon: CalendarDays,
     title: "Calendario",
-    text: "Fechas importantes del camino.",
+    text: "Acompáñanos en cada etapa.",
     href: "#calendario",
     tone: "yellow",
   },
   {
     icon: ImageIcon,
     title: "Galería",
-    text: "Revive nuestras actividades.",
+    text: "Comparte nuestros recuerdos.",
     href: "#galeria",
     tone: "peach",
   },
@@ -44,6 +44,7 @@ const shortcuts = [
 export default function HomePage() {
   return (
     <main>
+      {/* NAVEGACIÓN */}
       <header className="topbar">
         <div className="topbar-inner">
           <Link
@@ -52,7 +53,7 @@ export default function HomePage() {
             aria-label="Primera Comunión 2027"
           >
             <img
-              src="/images/logo-primera-comunion.jpg"
+              src="/images/Primera%20Comuni%C3%B3n%202027%20Badge.png"
               alt="Primera Comunión 2027"
             />
           </Link>
@@ -84,21 +85,25 @@ export default function HomePage() {
         </div>
       </header>
 
+      {/* PORTADA */}
       <section className="hero" id="inicio">
+        <img
+          className="hero-background"
+          src="/images/Abstract%20Orange%20Gradient%20Waves.png"
+          alt=""
+        />
+
         <div className="hero-inner">
           <div className="hero-copy">
-            <span className="ribbon">Catequesis de</span>
-            <h1>
-              PRIMERA
-              <br />
-              COMUNIÓN
+            <img
+              className="hero-title-image"
+              src="/images/Catequesis%20de%20Primera%20Comuni%C3%B3n%202027%20Set.png"
+              alt="Catequesis de Primera Comunión 2027"
+            />
+
+            <h1 className="hero-heading">
+              Un camino para encontrarnos con Jesús
             </h1>
-            <span className="year">2027</span>
-            <p>
-              Un encuentro con Jesús
-              <br />
-              que quedará en el corazón.
-            </p>
 
             <div className="hero-actions">
               <a className="hero-button" href="#programa">
@@ -112,17 +117,32 @@ export default function HomePage() {
 
           <div className="hero-jesus">
             <img
-              src="/images/jesus-hero.jpg"
-              alt="Jesús con el pan y el cáliz"
+              src="/images/Jesus%20with%20Eucharist%20and%20Communion%20Symbols.png"
+              alt="Jesús invitándonos a compartir la Eucaristía"
             />
           </div>
 
-          <div className="hero-cloud cloud-one" />
-          <div className="hero-cloud cloud-two" />
+          <img
+            className="hero-cloud cloud-one"
+            src="/images/Creamy%20Cartoon%20Cloud%20Pair.png"
+            alt=""
+          />
+
+          <img
+            className="hero-cloud cloud-two"
+            src="/images/Creamy%20Cartoon%20Cloud%20Pair.png"
+            alt=""
+          />
         </div>
-        <div className="wave" />
+
+        <img
+          className="wave"
+          src="/images/Cream%20Wavy%20Decorative%20Banner.png"
+          alt=""
+        />
       </section>
 
+      {/* ACCESOS RÁPIDOS */}
       <section className="shortcut-grid" aria-label="Accesos rápidos">
         {shortcuts.map(({ icon: Icon, title, text, href, tone }) => (
           <a
@@ -142,6 +162,7 @@ export default function HomePage() {
         ))}
       </section>
 
+      {/* PROGRAMA */}
       <section className="program-section" id="programa">
         <div className="section-heading">
           <span className="eyebrow">Caminamos juntos</span>
@@ -158,26 +179,37 @@ export default function HomePage() {
           <span>✦ Aprendizaje de la Biblia y los sacramentos</span>
           <span>✦ Actividades para vivir la fe en familia</span>
         </div>
+
+        <img
+          className="decorative-banner"
+          src="/images/Cream%20Wavy%20Decorative%20Banner.png"
+          alt=""
+        />
       </section>
 
+      {/* TIENDA */}
       <section className="pack-section" id="tienda">
         <div className="pack-art">
           <img
-            src="/images/pack-oficial.jpg"
-            alt="Pack oficial de Primera Comunión 2027"
+            src="/images/Catequesis%20de%20Primera%20Comuni%C3%B3n%202027%20Set.png"
+            alt="Materiales de Primera Comunión 2027"
           />
         </div>
 
         <div className="pack-copy">
           <span className="pack-ribbon">Pack Oficial</span>
           <h2>Primera Comunión 2027</h2>
-          <p>Todo lo que necesitas para vivir tu catequesis.</p>
+          <p>
+            Todo lo que necesitas para vivir esta hermosa
+            experiencia de fe.
+          </p>
           <Link className="pack-button" href="/login">
             Ver pack completo <ArrowRight size={20} />
           </Link>
         </div>
       </section>
 
+      {/* CALENDARIO Y GALERÍA */}
       <section className="lower-sections">
         <div id="calendario">
           <span className="eyebrow">Organiza tu camino</span>
@@ -186,6 +218,7 @@ export default function HomePage() {
             Consulta las fechas y actividades importantes
             de nuestro camino de preparación.
           </p>
+
           <div className="event-row">
             <b>Marzo 2027</b>
             <span>Inicio de catequesis</span>
@@ -207,12 +240,20 @@ export default function HomePage() {
             Muy pronto compartiremos fotografías y momentos
             de nuestra preparación.
           </p>
+
           <div className="gallery-placeholder">
             ✦ Un camino de fe, amistad y alegría ✦
           </div>
+
+          <img
+            className="gallery-message"
+            src="/images/Un%20Encuentro%20Con%20Jes%C3%BAs.png"
+            alt="Un encuentro con Jesús que quedará en el corazón"
+          />
         </div>
       </section>
 
+      {/* CONTACTO */}
       <section className="contact-section" id="contacto">
         <span className="eyebrow">Estamos para acompañarte</span>
         <h2>¿Tienes alguna consulta?</h2>
@@ -220,11 +261,13 @@ export default function HomePage() {
           Escríbenos para recibir información sobre el programa,
           los materiales y el pack de Primera Comunión 2027.
         </p>
+
         <Link href="/login" className="pack-button">
           Acceder al portal familiar <ArrowRight size={20} />
         </Link>
       </section>
 
+      {/* PIE DE PÁGINA */}
       <footer className="footer">
         ✦ Primera Comunión 2027 ✦
         <br />
