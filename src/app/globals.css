@@ -242,7 +242,7 @@ img {
   filter: drop-shadow(0 5px 6px #9b4b1740);
 }
 
-/* LADO DERECHO: IMAGEN DEL MENSAJE */
+/* LADO DERECHO: MENSAJE */
 
 .hero-message {
   position: relative;
@@ -261,27 +261,38 @@ img {
   object-fit: contain;
 }
 
-/* NUBES DECORATIVAS */
+/* ========================================
+   NUBES DECORATIVAS
+======================================== */
 
+.hero-cloud {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 6;
+}
 
-  .hero-cloud {
-    width: 95px;
-  }
+/* Nube izquierda: junto al logo */
 
-  .cloud-one {
-    left: -12px;
-    top: 115px;
-    bottom: auto;
-    width: 105px;
-  }
+.cloud-one {
+  left: -2%;
+  top: 115px;
+  width: 150px;
+}
 
-  .cloud-two {
-    right: -10px;
-    top: 35px;
-    bottom: auto;
-    width: 105px;
-  }
-/* FRANJA ONDULADA */
+/* Nube derecha: encima del mensaje */
+
+.cloud-two {
+  right: 17%;
+  top: 8px;
+  width: 150px;
+}
+
+/* ========================================
+   FRANJA ONDULADA
+======================================== */
 
 .wave {
   position: absolute;
@@ -799,18 +810,19 @@ img {
     max-height: 170px;
   }
 
-  .hero-cloud {
-    width: 95px;
+  /* Nubes en móviles */
+
+  .hero-inner .cloud-one {
+    left: -10px;
+    top: 80px;
+    width: 100px;
   }
 
-  .cloud-one {
-    left: -12px;
-    bottom: 90px;
-  }
-
-  .cloud-two {
-    right: -15px;
-    top: 190px;
+  .hero-inner .cloud-two {
+    right: -10px;
+    left: auto;
+    top: 30px;
+    width: 100px;
   }
 
   .wave {
@@ -955,6 +967,10 @@ img {
   }
 }
 
+/* ========================================
+   PANTALLAS MUY PEQUEÑAS
+======================================== */
+
 @media (max-width: 380px) {
   .shortcut-grid {
     grid-template-columns: 1fr;
@@ -965,39 +981,6 @@ img {
   }
 
   .hero-inner {
-     
-/* AJUSTE FINAL DE LAS NUBES */
-.hero-inner .cloud-one {
-  left: -2% !important;
-  top: 35px !important;
-  bottom: auto !important;
-  width: 150px !important;
-  z-index: 6;
-}
-
-.hero-inner .cloud-two {
-  right: 17% !important;
-  left: auto !important;
-  top: 8px !important;
-  bottom: auto !important;
-  width: 150px !important;
-  z-index: 6;
-}
-
-@media (max-width: 700px) {
-  .hero-inner .cloud-one {
-    left: -10px !important;
-    top: 80px !important;
-    width: 100px !important;
-  }
-
-  .hero-inner .cloud-two {
-    right: -10px !important;
-    top: 30px !important;
-    width: 100px !important;
-  }
-}
-
     min-height: 730px;
   }
 
