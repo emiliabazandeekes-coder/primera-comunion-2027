@@ -166,7 +166,7 @@ img {
 .hero-copy {
   padding: 30px 10px 55px 35px;
   position: relative;
-  z-index: 3;
+  z-index: 5;
 }
 
 .hero-eyebrow {
