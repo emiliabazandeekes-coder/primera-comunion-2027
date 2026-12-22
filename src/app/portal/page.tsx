@@ -1,0 +1,11 @@
+"use client";
+import { useEffect,useState } from "react";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/client";
+type Profile={full_name:string;role:string};
+export default function Portal(){
+ const [profile,setProfile]=useState<Profile|null>(null);const [loading,setLoading]=useState(true);const [error,setError]=useState("");
+ useEffect(()=>{(async()=>{try{const supabase=createClient();const {data:{user}}=await supabase.auth.getUser();if(!user){window.location.href="/login";return;}const {data,error}=await supabase.from("profiles").select("full_name,role").eq("id",user.id).single();if(error)throw error;setProfile(data as Profile);}catch(e){setError(e instanceof Error?e.message:"No se pudo cargar el perfil.");}finally{setLoading(false);}})();},[]);
+ async function logout(){const supabase=createClient();await supabase.auth.signOut();window.location.href="/";}
+ return <main className="panel"><header className="panelhead"><div className="wrap topbar"><Link className="brand" href="/"><span className="brandmark">✝</span><span>PRIMERA<br/>COMUNIÓN 2027</span></Link><button className="btn" onClick={logout}>Cerrar sesión</button></div></header><div className="wrap panelmain"><span className="eyebrow">Portal de familias</span><h1>{loading?"Cargando…":`¡Hola, ${profile?.full_name||"familia"}!`}</h1><p className="muted">Aquí podrás consultar la información de catequesis de tus hijos.</p>{error&&<p className="notice">{error}</p>}<div className="statgrid"><article className="stat">📅<h3>Asistencias</h3><p className="muted">Consulta el registro de clases.</p></article><article className="stat">📝<h3>Evaluaciones</h3><p className="muted">Revisa notas y observaciones.</p></article><article className="stat">🗓️<h3>Cronograma</h3><p className="muted">Próximas sesiones y actividades.</p></article><article className="stat">📸<h3>Galería</h3><p className="muted">Fotografías autorizadas.</p></article><article className="stat">📣<h3>Comunicados</h3><p className="muted">Avisos del equipo de catequesis.</p></article></div><p className="notice" style={{marginTop:20}}>El portal está preparado para conectarse a los registros reales. La información de alumnos se mostrará cuando coordinación configure las cuentas y permisos.</p></div></main>;
+}
