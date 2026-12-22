@@ -114,7 +114,7 @@ export default function HomePage() {
 
             <img
               className="hero-title-image"
-              src="/images/Primera%20Comuni%C3%B3n%202027%20Badge.png"
+              src="/images/Primera%20Comuni%C3%B3n%202027%20Badge%20(1).png"
               alt="Primera Comunión 2027"
             />
 
@@ -138,21 +138,12 @@ export default function HomePage() {
             />
           </div>
 
-          {/* LADO DERECHO: MENSAJE */}
+          {/* LADO DERECHO: MENSAJE PNG */}
           <div className="hero-message">
-            <h2>
-              Un encuentro
-              <br />
-              con Jesús
-              <br />
-              que quedará
-              <br />
-              en el corazón
-            </h2>
-
-            <span className="message-decoration" aria-hidden="true">
-              ♡
-            </span>
+            <img
+              src="/images/Un%20Encuentro%20Con%20Jes%C3%BAs.png"
+              alt="Un encuentro con Jesús que quedará en el corazón"
+            />
           </div>
 
           {/* NUBES DECORATIVAS */}
@@ -320,12 +311,6 @@ export default function HomePage() {
           <div className="gallery-placeholder">
             ✦ Un camino de fe, amistad y alegría ✦
           </div>
-
-          <img
-            className="gallery-message"
-            src="/images/Un%20Encuentro%20Con%20Jes%C3%BAs.png"
-            alt="Un encuentro con Jesús que quedará en el corazón"
-          />
         </div>
       </section>
 
