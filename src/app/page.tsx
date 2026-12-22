@@ -97,7 +97,7 @@ export default function HomePage() {
           <div className="hero-copy">
             <img
               className="hero-title-image"
-              src="/images/Catequesis%20de%20Primera%20Comuni%C3%B3n%202027%20Set.png"
+              src="/images/Primera%20Comuni%C3%B3n%202027%20Badge.png"
               alt="Catequesis de Primera Comunión 2027"
             />
 
