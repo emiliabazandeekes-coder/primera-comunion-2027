@@ -158,7 +158,7 @@ img {
   grid-template-columns: 34% 39% 27%;
   align-items: center;
   position: relative;
-  z-index: 1;
+  z-index: 5;
 }
 
 /* LADO IZQUIERDO */
@@ -166,7 +166,7 @@ img {
 .hero-copy {
   padding: 30px 10px 55px 35px;
   position: relative;
-  z-index: 9;
+  z-index: 1;
 }
 
 .hero-eyebrow {
