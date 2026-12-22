@@ -14,28 +14,28 @@ const shortcuts = [
   {
     icon: BookOpen,
     title: "Nuestro Programa",
-    text: "Conoce nuestra propuesta de catequesis.",
+    text: "Conoce la propuesta de catequesis.",
     href: "#programa",
     tone: "yellow",
   },
   {
     icon: ShoppingBag,
     title: "Tienda",
-    text: "Descubre el pack y nuestros materiales.",
+    text: "Adquiere el pack y otros materiales.",
     href: "#tienda",
     tone: "peach",
   },
   {
     icon: CalendarDays,
     title: "Calendario",
-    text: "Acompáñanos en cada etapa.",
+    text: "Fechas importantes del camino.",
     href: "#calendario",
     tone: "yellow",
   },
   {
     icon: ImageIcon,
     title: "Galería",
-    text: "Comparte nuestros recuerdos.",
+    text: "Revive nuestras actividades.",
     href: "#galeria",
     tone: "peach",
   },
@@ -58,32 +58,35 @@ export default function HomePage() {
             />
           </Link>
 
-          <nav
-            className="navlinks"
-            aria-label="Navegación principal"
-          >
+          <nav className="navlinks" aria-label="Navegación principal">
             <a className="active" href="#inicio">
-              <HomeIcon size={20} /> Inicio
+              <HomeIcon size={20} />
+              Inicio
             </a>
 
             <a href="#programa">
-              <BookOpen size={21} /> Nuestro Programa
+              <BookOpen size={21} />
+              Nuestro Programa
             </a>
 
             <a href="#tienda">
-              <ShoppingBag size={21} /> Tienda
+              <ShoppingBag size={21} />
+              Tienda
             </a>
 
             <a href="#calendario">
-              <CalendarDays size={21} /> Calendario
+              <CalendarDays size={21} />
+              Calendario
             </a>
 
             <a href="#galeria">
-              <ImageIcon size={21} /> Galería
+              <ImageIcon size={21} />
+              Galería
             </a>
 
             <a href="#contacto">
-              <Mail size={21} /> Contacto
+              <Mail size={21} />
+              Contacto
             </a>
           </nav>
 
@@ -103,16 +106,17 @@ export default function HomePage() {
         />
 
         <div className="hero-inner">
+          {/* LADO IZQUIERDO: TÍTULO */}
           <div className="hero-copy">
+            <span className="hero-eyebrow">
+              Catequesis de
+            </span>
+
             <img
               className="hero-title-image"
               src="/images/Primera%20Comuni%C3%B3n%202027%20Badge.png"
-              alt="Catequesis de Primera Comunión 2027"
+              alt="Primera Comunión 2027"
             />
-
-            <h1 className="hero-heading">
-              Un camino para encontrarnos con Jesús
-            </h1>
 
             <div className="hero-actions">
               <a className="hero-button" href="#programa">
@@ -126,11 +130,29 @@ export default function HomePage() {
             </div>
           </div>
 
+          {/* CENTRO: JESÚS */}
           <div className="hero-jesus">
             <img
               src="/images/Jesus%20with%20Eucharist%20and%20Communion%20Symbols.png"
               alt="Jesús con el pan y el cáliz de la Eucaristía"
             />
+          </div>
+
+          {/* LADO DERECHO: MENSAJE */}
+          <div className="hero-message">
+            <h2>
+              Un encuentro
+              <br />
+              con Jesús
+              <br />
+              que quedará
+              <br />
+              en el corazón
+            </h2>
+
+            <span className="message-decoration" aria-hidden="true">
+              ♡
+            </span>
           </div>
 
           {/* NUBES DECORATIVAS */}
@@ -159,10 +181,7 @@ export default function HomePage() {
       </section>
 
       {/* ACCESOS RÁPIDOS */}
-      <section
-        className="shortcut-grid"
-        aria-label="Accesos rápidos"
-      >
+      <section className="shortcut-grid" aria-label="Accesos rápidos">
         {shortcuts.map(
           ({ icon: Icon, title, text, href, tone }) => (
             <a
