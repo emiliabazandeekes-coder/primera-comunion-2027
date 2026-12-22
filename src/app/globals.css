@@ -1,21 +1,16 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&display=swap');
-
-/* =========================================
-   1. VARIABLES Y CONFIGURACIÓN GENERAL
-========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-  --cream: #fff7e8;
-  --cream2: #fff0d4;
-  --orange: #ff9700;
-  --orange2: #ffad08;
-  --red: #c72f25;
-  --brown: #63291e;
-  --peach: #ffe5d5;
-  --gold: #ffdb70;
-  --muted: #77594b;
-  --white: #fffdf7;
+  --orange: #f28b35;
+  --orange-dark: #df7028;
+  --cream: #fff8ed;
+  --cream-dark: #f9edda;
+  --yellow: #ffe6a6;
+  --peach: #ffdfcc;
+  --brown: #68432f;
+  --text: #594638;
+  --white: #ffffff;
 }
 
 * {
@@ -24,14 +19,15 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 110px;
+  scroll-padding-top: 90px;
 }
 
 body {
   margin: 0;
+  padding: 0;
   background: var(--cream);
-  color: var(--brown);
-  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
 }
 
 a {
@@ -39,48 +35,45 @@ a {
   text-decoration: none;
 }
 
+button,
+input {
+  font: inherit;
+}
+
 img {
+  display: block;
   max-width: 100%;
 }
 
-main {
-  overflow: hidden;
-}
-
-/* =========================================
-   2. NAVEGACIÓN
-========================================= */
+/* NAVEGACIÓN */
 
 .topbar {
-  min-height: 105px;
-  background: #fff6e7;
-  display: flex;
-  align-items: center;
-  position: relative;
-  z-index: 10;
-  box-shadow: 0 3px 12px #75401b0b;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background: rgba(255, 250, 241, 0.97);
+  border-bottom: 1px solid rgba(104, 67, 47, 0.08);
+  backdrop-filter: blur(12px);
 }
 
 .topbar-inner {
-  width: min(1380px, calc(100% - 64px));
-  margin: auto;
+  width: min(1240px, 92%);
+  min-height: 88px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
+  gap: 24px;
 }
 
 .brand {
-  width: 180px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-shrink: 0;
 }
 
 .brand img {
-  width: 175px;
-  height: 88px;
+  width: 82px;
+  height: 70px;
   object-fit: contain;
 }
 
@@ -88,161 +81,138 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  flex: 1;
+  gap: 25px;
 }
 
 .navlinks a {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 13px 14px;
-  border-radius: 30px;
-  font-size: 16px;
-  font-weight: 900;
+  gap: 7px;
+  color: #765b49;
+  font-size: 13px;
+  font-weight: 800;
   white-space: nowrap;
-  transition: background .25s ease, transform .25s ease;
+  transition: color 0.2s ease;
 }
 
-.navlinks a.active,
-.navlinks a:hover {
-  background: #ffe08a;
-  transform: translateY(-2px);
+.navlinks a:hover,
+.navlinks a.active {
+  color: var(--orange-dark);
 }
 
 .account-link {
-  background: var(--red);
+  flex-shrink: 0;
+  padding: 12px 23px;
+  border-radius: 30px;
+  background: var(--orange);
   color: white;
-  border-radius: 25px;
-  padding: 13px 21px;
+  font-size: 14px;
   font-weight: 900;
-  white-space: nowrap;
-  transition: background .25s ease, transform .25s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .account-link:hover {
-  background: #a9231c;
+  background: var(--orange-dark);
   transform: translateY(-2px);
 }
 
-/* =========================================
-   3. PORTADA PRINCIPAL
-========================================= */
+/* PORTADA PRINCIPAL */
 
 .hero {
-  min-height: 510px;
-  height: 510px;
   position: relative;
-  background: linear-gradient(
-    115deg,
-    #ffad08 0%,
-    #ff9700 48%,
-    #f77c00 100%
-  );
-  color: white;
+  min-height: 510px;
   overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(120deg, #f9a04e, #f17d34 60%, #f7b15e);
 }
-
-/* Fondo decorativo */
 
 .hero-background {
   position: absolute;
   inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  opacity: .48;
-  z-index: 0;
-  pointer-events: none;
+  opacity: 0.48;
 }
 
-/* Distribución de portada */
-
 .hero-inner {
-  width: min(1380px, calc(100% - 64px));
-  height: 100%;
-  margin: auto;
+  position: relative;
+  width: min(1240px, 92%);
+  min-height: 510px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: 52% 48%;
   align-items: center;
-  position: relative;
-  z-index: 1;
 }
 
-/* Texto de portada */
-
 .hero-copy {
-  padding: 15px 20px 45px 85px;
   position: relative;
   z-index: 3;
+  padding: 45px 20px 65px 35px;
 }
 
 .hero-title-image {
-  display: block;
-  width: min(100%, 490px);
+  width: min(490px, 100%);
   max-height: 220px;
   object-fit: contain;
   object-position: left center;
-  margin-bottom: 15px;
-  filter: drop-shadow(0 5px 5px #8b451b20);
+  margin-bottom: 12px;
 }
 
 .hero-heading {
-  max-width: 530px;
-  color: #fffdf4;
-  font-size: clamp(25px, 2.5vw, 35px);
-  line-height: 1.15;
+  max-width: 540px;
+  margin: 12px 0 28px;
+  color: #fffaf0;
+  font-size: clamp(30px, 3.5vw, 47px);
+  line-height: 1.13;
   font-weight: 900;
-  margin: 12px 0 0;
-  text-shadow: 0 2px 2px #b95d0040;
+  text-shadow: 0 2px 10px rgba(112, 54, 22, 0.13);
 }
-
-/* Botones */
 
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 22px;
-  margin-top: 27px;
   flex-wrap: wrap;
+  gap: 22px;
 }
 
 .hero-button {
-  background: #fff0cb;
-  color: var(--red);
-  padding: 14px 22px;
-  border-radius: 30px;
-  font-weight: 1000;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  box-shadow: 0 4px 0 #dc7900;
-  transition: transform .25s ease, box-shadow .25s ease;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 23px;
+  border-radius: 30px;
+  background: #fff8ed;
+  color: #b75e2d;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 7px 18px rgba(117, 61, 26, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hero-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 7px 0 #dc7900;
+  box-shadow: 0 10px 22px rgba(117, 61, 26, 0.18);
 }
 
 .hero-text-link {
-  font-weight: 900;
   color: white;
-  border-bottom: 2px solid #ffffff90;
+  font-size: 14px;
+  font-weight: 900;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.75);
   padding-bottom: 4px;
 }
 
-/* Jesús con la Eucaristía */
-
 .hero-jesus {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
   z-index: 2;
-  padding: 20px 25px 35px 0;
+  height: 100%;
+  min-height: 450px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 
 .hero-jesus img {
@@ -250,478 +220,392 @@ main {
   height: 455px;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 7px 10px #71380025);
 }
 
-/* =========================================
-   4. NUBES DECORATIVAS
-========================================= */
+/* NUBES DECORATIVAS */
 
 .hero-cloud {
   position: absolute;
-  width: 145px;
+  z-index: 1;
+  width: 175px;
   height: auto;
   object-fit: contain;
-  z-index: 2;
   pointer-events: none;
-  filter: drop-shadow(0 4px 5px #8e521015);
 }
 
 .cloud-one {
-  left: 1%;
-  top: 75px;
-  width: 135px;
+  left: 43%;
+  bottom: 30px;
+  width: 145px;
+  opacity: 0.9;
 }
 
 .cloud-two {
-  right: 3%;
-  top: 35px;
-  width: 165px;
+  right: -35px;
+  top: 55px;
+  width: 185px;
+  opacity: 0.85;
 }
 
-/* =========================================
-   5. FRANJA ONDULADA
-========================================= */
+/* FRANJA ONDULADA */
 
 .wave {
   position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 55px;
-  object-fit: fill;
   z-index: 4;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 48px;
+  object-fit: fill;
   pointer-events: none;
 }
 
-/* =========================================
-   6. ACCESOS RÁPIDOS
-========================================= */
+/* ACCESOS RÁPIDOS */
 
 .shortcut-grid {
-  width: min(1450px, calc(100% - 64px));
-  margin: 0 auto;
-  padding: 30px 0 25px;
+  position: relative;
+  z-index: 5;
+  width: min(1160px, 90%);
+  margin: -4px auto 75px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 
 .shortcut {
-  min-height: 135px;
-  border-radius: 25px;
-  padding: 20px 21px;
+  min-height: 125px;
+  padding: 22px 18px;
   display: flex;
   align-items: center;
-  gap: 15px;
-  position: relative;
-  box-shadow: 0 5px 14px #8b4d1210;
-  transition: transform .25s ease, box-shadow .25s ease;
+  gap: 13px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(104, 67, 47, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .shortcut:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px #8b4d1218;
+  box-shadow: 0 12px 28px rgba(104, 67, 47, 0.12);
 }
 
 .shortcut.yellow {
-  background: #ffedbd;
+  background: #fff0c7;
 }
 
 .shortcut.peach {
-  background: #ffe6d7;
+  background: #ffe3d2;
 }
 
 .shortcut-icon {
-  width: 48px;
-  height: 48px;
-  flex: none;
-  color: #c65a16;
+  flex-shrink: 0;
+  width: 31px;
+  height: 31px;
+  color: var(--orange-dark);
+}
+
+.shortcut-copy {
+  flex: 1;
 }
 
 .shortcut-copy h2 {
-  font-size: 19px;
-  line-height: 1.08;
-  margin: 0 0 7px;
-  font-weight: 1000;
+  margin: 0 0 5px;
+  color: var(--brown);
+  font-size: 16px;
+  font-weight: 900;
 }
 
 .shortcut-copy p {
-  font-size: 14px;
-  line-height: 1.3;
   margin: 0;
-  color: #4d3027;
+  color: #806b5b;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .shortcut-arrow {
-  margin-left: auto;
-  align-self: flex-end;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff8e9;
-  color: #ee9700;
-  box-shadow: 0 2px 4px #a85c2030;
+  flex-shrink: 0;
+  color: var(--orange-dark);
 }
 
-/* =========================================
-   7. SECCIÓN DEL PROGRAMA
-========================================= */
+/* PROGRAMA */
 
 .program-section {
-  width: min(1220px, calc(100% - 64px));
-  margin: 25px auto 45px;
-  padding: 45px 45px 35px;
-  background: #fff9ed;
-  border-radius: 30px;
-  text-align: center;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 6px 20px #8b4d1208;
+  padding: 65px 20px 85px;
+  text-align: center;
+  background: #fffaf2;
+}
+
+.section-heading {
+  width: min(760px, 92%);
+  margin: 0 auto;
 }
 
 .eyebrow {
   display: inline-block;
-  background: #ffedc4;
-  color: var(--red);
-  font-weight: 1000;
+  margin-bottom: 13px;
+  color: var(--orange-dark);
   font-size: 13px;
-  letter-spacing: 1px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  padding: 9px 16px;
-  border-radius: 25px;
 }
 
-.program-section h2,
+.section-heading h2,
 .lower-sections h2,
 .contact-section h2 {
-  font-size: 36px;
-  line-height: 1.1;
-  margin: 17px 0 12px;
-  font-weight: 1000;
+  margin: 0 0 17px;
+  color: var(--brown);
+  font-size: clamp(27px, 3vw, 39px);
+  line-height: 1.2;
+  font-weight: 900;
 }
 
 .section-heading p,
 .lower-sections p,
 .contact-section p {
-  color: var(--muted);
-  font-size: 17px;
-  max-width: 760px;
-  margin: 0 auto;
-  line-height: 1.6;
+  color: #806b5b;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
-/* Puntos del programa */
-
 .program-points {
+  width: min(900px, 92%);
+  margin: 32px auto 0;
   display: flex;
   justify-content: center;
-  gap: 15px;
   flex-wrap: wrap;
-  margin-top: 27px;
-  font-weight: 800;
-  position: relative;
-  z-index: 1;
+  gap: 15px 28px;
 }
 
 .program-points span {
-  background: #fff0d2;
-  padding: 13px 17px;
-  border-radius: 20px;
+  color: #765b49;
+  font-size: 14px;
+  font-weight: 800;
 }
-
-/* Banner decorativo */
 
 .decorative-banner {
-  display: block;
-  width: 100%;
+  width: min(580px, 80%);
   max-height: 75px;
-  object-fit: cover;
-  object-position: center;
-  margin-top: 30px;
-  border-radius: 16px;
+  object-fit: contain;
+  margin: 40px auto 0;
 }
 
-/* =========================================
-   8. TIENDA Y PACK OFICIAL
-========================================= */
+/* TIENDA Y PACK OFICIAL */
 
 .pack-section {
-  width: min(1320px, calc(100% - 64px));
-  margin: 35px auto 65px;
+  width: min(1160px, 90%);
+  margin: 75px auto;
+  padding: 38px;
   display: grid;
-  grid-template-columns: 56% 44%;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 15px;
+  gap: 45px;
+  border-radius: 30px;
+  background: #ffead8;
 }
 
 .pack-art {
-  min-height: 350px;
-  border-radius: 35px;
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffedcf;
-  box-shadow: 0 7px 20px #8b4d1210;
 }
 
 .pack-art img {
   width: 100%;
-  height: 350px;
+  max-width: 480px;
+  max-height: 400px;
   object-fit: contain;
-  object-position: center;
-  border-radius: 35px;
 }
 
 .pack-copy {
-  padding: 20px 20px 20px 35px;
+  padding: 20px;
 }
 
 .pack-ribbon {
   display: inline-block;
-  background: var(--red);
-  color: #fff;
-  font-size: 25px;
-  font-weight: 1000;
-  padding: 10px 35px;
-  border-radius: 50% 45% 50% 45%;
-  transform: rotate(-2deg);
-  margin-bottom: 12px;
+  padding: 9px 18px;
+  margin-bottom: 15px;
+  border-radius: 30px;
+  background: #f6b65f;
+  color: #71452b;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .pack-copy h2 {
-  font-size: 35px;
-  line-height: 1.1;
-  margin: 7px 0 12px;
-  font-weight: 1000;
+  margin: 0 0 15px;
+  color: var(--brown);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.15;
+  font-weight: 900;
 }
 
 .pack-copy p {
-  font-size: 19px;
   max-width: 430px;
-  line-height: 1.4;
-  margin: 0 0 22px;
-  color: var(--muted);
+  margin-bottom: 25px;
+  color: #806b5b;
+  font-size: 16px;
+  line-height: 1.7;
 }
-
-/* Botones generales */
 
 .pack-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
-  background: #f7a000;
-  color: white;
+  padding: 15px 24px;
+  border: 0;
   border-radius: 30px;
-  padding: 14px 25px;
-  font-size: 17px;
-  font-weight: 1000;
-  box-shadow: 0 4px 0 #d98200;
-  transition: transform .25s ease;
+  background: var(--orange);
+  color: white;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .pack-button:hover {
-  transform: translateY(-3px);
+  background: var(--orange-dark);
+  transform: translateY(-2px);
 }
 
-/* =========================================
-   9. CALENDARIO Y GALERÍA
-========================================= */
+/* CALENDARIO Y GALERÍA */
 
 .lower-sections {
-  width: min(1220px, calc(100% - 64px));
-  margin: 0 auto 60px;
+  width: min(1160px, 90%);
+  margin: 85px auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 30px;
+  gap: 65px;
 }
 
 .lower-sections > div {
-  background: #fff9ed;
-  border-radius: 28px;
-  padding: 32px;
-  box-shadow: 0 5px 18px #8b4d1208;
+  min-width: 0;
 }
 
 .lower-sections h2 {
-  font-size: 29px;
-  margin: 17px 0 12px;
+  font-size: 30px;
 }
-
-.lower-sections p {
-  font-size: 15px;
-  margin: 0 0 20px;
-}
-
-/* Eventos */
 
 .event-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 15px;
-  border-top: 1px solid #f0dfc4;
-  padding: 14px 0;
-  font-size: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid #eadbc9;
+  color: #765b49;
+  font-size: 14px;
 }
 
 .event-row b {
-  color: var(--red);
-  min-width: 125px;
+  color: var(--orange-dark);
+  font-weight: 900;
 }
 
-/* Galería */
-
 .gallery-placeholder {
-  margin-top: 20px;
-  min-height: 130px;
+  margin-top: 22px;
+  padding: 35px 20px;
+  border: 2px dashed #e8bd94;
   border-radius: 20px;
-  background: linear-gradient(135deg, #ffe9b5, #ffdfc9);
-  display: grid;
-  place-items: center;
+  background: #fff3e6;
+  color: #b7784b;
   text-align: center;
-  font-weight: 1000;
-  color: var(--red);
-  padding: 20px;
+  font-size: 15px;
+  font-weight: 800;
 }
 
 .gallery-message {
-  display: block;
   width: 100%;
-  max-height: 170px;
+  max-width: 400px;
+  max-height: 230px;
+  margin: 25px auto 0;
   object-fit: contain;
-  margin: 20px auto 0;
 }
 
-/* =========================================
-   10. CONTACTO
-========================================= */
+/* CONTACTO */
 
 .contact-section {
+  padding: 75px 20px;
+  background: #ffead8;
   text-align: center;
-  background: #ffedc9;
-  padding: 55px 24px;
-}
-
-.contact-section h2 {
-  margin-top: 18px;
 }
 
 .contact-section p {
+  max-width: 650px;
   margin: 0 auto 25px;
 }
 
-/* =========================================
-   11. PIE DE PÁGINA
-========================================= */
+/* PIE DE PÁGINA */
 
 .footer {
+  padding: 30px 20px;
+  background: #754a32;
+  color: #fff5e9;
   text-align: center;
-  padding: 30px 15px;
-  background: #fff6e7;
-  color: #825f4d;
-  font-weight: 800;
   font-size: 14px;
-  line-height: 1.8;
+  font-weight: 800;
+  line-height: 2;
 }
 
-/* =========================================
-   12. TABLETS Y PANTALLAS MEDIANAS
-========================================= */
+/* TABLETS */
 
 @media (max-width: 1100px) {
-
   .topbar-inner {
-    width: calc(100% - 35px);
-    gap: 12px;
-  }
-
-  .brand {
-    width: 130px;
-  }
-
-  .brand img {
-    width: 130px;
+    gap: 15px;
   }
 
   .navlinks {
-    gap: 2px;
+    gap: 13px;
   }
 
   .navlinks a {
-    font-size: 13px;
-    padding: 11px 8px;
-    gap: 5px;
-  }
-
-  .hero-inner {
-    grid-template-columns: 52% 48%;
-    width: calc(100% - 35px);
-  }
-
-  .hero-copy {
-    padding-left: 30px;
-  }
-
-  .hero-title-image {
-    max-width: 400px;
-  }
-
-  .hero-jesus img {
-    height: 420px;
+    font-size: 12px;
   }
 
   .shortcut-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .pack-section {
-    grid-template-columns: 52% 48%;
+  .hero-copy {
+    padding-left: 10px;
   }
-
 }
 
-/* =========================================
-   13. CELULARES
-========================================= */
+/* CELULARES */
 
 @media (max-width: 700px) {
-
-  .topbar {
-    min-height: 85px;
-    height: auto;
+  html {
+    scroll-padding-top: 70px;
   }
 
   .topbar-inner {
-    padding: 8px 0;
+    min-height: 75px;
+    width: 94%;
     flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .brand {
-    width: 115px;
+    justify-content: space-between;
+    padding: 8px 0;
   }
 
   .brand img {
-    width: 110px;
-    height: 65px;
+    width: 65px;
+    height: 55px;
   }
 
   .navlinks {
     order: 3;
-    overflow-x: auto;
-    justify-content: flex-start;
     width: 100%;
-    padding: 7px 0;
-    scrollbar-width: thin;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 8px 0 10px;
+    gap: 20px;
   }
 
   .navlinks a {
     font-size: 12px;
-    padding: 9px 11px;
   }
 
   .navlinks a svg {
@@ -730,112 +614,89 @@ main {
   }
 
   .account-link {
-    font-size: 13px;
-    padding: 10px 14px;
+    padding: 10px 17px;
+    font-size: 12px;
   }
 
-  /* Portada móvil */
-
   .hero {
-    height: auto;
-    min-height: 600px;
+    min-height: 700px;
   }
 
   .hero-inner {
-    width: calc(100% - 25px);
+    min-height: 700px;
     grid-template-columns: 1fr;
-    grid-template-rows: auto 280px;
-    align-items: center;
-  }
-
-  .hero-copy {
-    grid-column: 1;
-    padding: 40px 10px 10px;
+    grid-template-rows: auto 1fr;
     text-align: center;
   }
 
+  .hero-copy {
+    padding: 45px 5px 0;
+  }
+
   .hero-title-image {
-    width: min(100%, 340px);
-    max-height: 150px;
-    margin: 0 auto 15px;
+    width: min(360px, 90%);
+    margin: 0 auto 12px;
     object-position: center;
   }
 
   .hero-heading {
-    font-size: clamp(24px, 7vw, 32px);
-    margin: 10px auto 0;
+    max-width: 440px;
+    margin: 12px auto 22px;
+    font-size: 31px;
   }
 
   .hero-actions {
     justify-content: center;
-    gap: 15px;
-    margin-top: 20px;
-  }
-
-  .hero-button {
-    font-size: 14px;
-    padding: 12px 16px;
-  }
-
-  .hero-text-link {
-    font-size: 14px;
   }
 
   .hero-jesus {
-    grid-column: 1;
-    height: 280px;
-    padding: 0 10px 25px;
+    min-height: 300px;
+    align-items: flex-end;
   }
 
   .hero-jesus img {
-    height: 270px;
-    width: 100%;
-    object-fit: contain;
-    object-position: center bottom;
+    height: 340px;
+    max-width: 100%;
   }
 
   .hero-cloud {
-    width: 90px;
+    width: 110px;
   }
 
   .cloud-one {
-    left: -15px;
-    top: 270px;
+    left: 2%;
+    bottom: 20px;
   }
 
   .cloud-two {
-    right: -10px;
-    top: 30px;
-    width: 105px;
+    right: -20px;
+    top: 260px;
   }
 
   .wave {
-    height: 35px;
+    height: 30px;
   }
 
-  /* Accesos */
-
   .shortcut-grid {
-    width: calc(100% - 28px);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    padding-top: 18px;
+    width: 90%;
+    margin: 15px auto 55px;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
   }
 
   .shortcut {
-    padding: 13px;
-    min-height: 120px;
-    gap: 8px;
-    border-radius: 19px;
+    min-height: 115px;
+    padding: 15px 12px;
+    gap: 9px;
   }
 
   .shortcut-icon {
-    width: 34px;
-    height: 34px;
+    width: 25px;
+    height: 25px;
   }
 
   .shortcut-copy h2 {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .shortcut-copy p {
@@ -843,142 +704,85 @@ main {
   }
 
   .shortcut-arrow {
-    width: 25px;
-    height: 25px;
+    display: none;
   }
-
-  /* Programa */
 
   .program-section {
-    width: calc(100% - 28px);
-    padding: 27px 18px;
-    margin: 20px auto 35px;
+    padding: 55px 18px 65px;
   }
 
-  .program-section h2,
+  .section-heading h2,
+  .lower-sections h2,
   .contact-section h2 {
-    font-size: 27px;
+    font-size: 28px;
   }
 
   .section-heading p,
+  .lower-sections p,
   .contact-section p {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .program-points {
-    gap: 9px;
+    align-items: center;
+    flex-direction: column;
+    gap: 13px;
   }
 
   .program-points span {
-    font-size: 12px;
-    padding: 11px;
+    font-size: 13px;
   }
-
-  .decorative-banner {
-    max-height: 45px;
-  }
-
-  /* Pack */
 
   .pack-section {
-    width: calc(100% - 28px);
+    width: 90%;
+    margin: 55px auto;
+    padding: 22px 18px;
     grid-template-columns: 1fr;
     gap: 10px;
-    margin: 25px auto 45px;
-  }
-
-  .pack-art {
-    min-height: 235px;
-    height: 235px;
+    text-align: center;
   }
 
   .pack-art img {
-    height: 235px;
-    object-fit: contain;
+    max-height: 300px;
   }
 
   .pack-copy {
-    text-align: center;
-    padding: 15px 10px;
-  }
-
-  .pack-copy h2 {
-    font-size: 27px;
+    padding: 15px 5px 10px;
   }
 
   .pack-copy p {
-    font-size: 16px;
-    margin-left: auto;
-    margin-right: auto;
+    font-size: 14px;
   }
-
-  .pack-ribbon {
-    font-size: 21px;
-  }
-
-  /* Calendario y galería */
 
   .lower-sections {
-    width: calc(100% - 28px);
+    margin: 60px auto;
     grid-template-columns: 1fr;
-    gap: 15px;
-    margin-bottom: 40px;
-  }
-
-  .lower-sections > div {
-    padding: 23px;
-  }
-
-  .lower-sections h2 {
-    font-size: 25px;
+    gap: 50px;
   }
 
   .event-row {
     font-size: 13px;
-    gap: 8px;
   }
-
-  .event-row b {
-    min-width: 105px;
-  }
-
-  .gallery-message {
-    max-height: 130px;
-  }
-
-  /* Contacto */
 
   .contact-section {
-    padding: 40px 18px;
+    padding: 60px 20px;
   }
-
-  .pack-button {
-    font-size: 14px;
-    padding: 12px 18px;
-  }
-
 }
 
-/* =========================================
-   14. CELULARES MUY PEQUEÑOS
-========================================= */
-
 @media (max-width: 380px) {
-
   .shortcut-grid {
     grid-template-columns: 1fr;
   }
 
-  .shortcut {
-    min-height: 95px;
-  }
-
   .hero-heading {
-    font-size: 23px;
+    font-size: 27px;
   }
 
-  .hero-title-image {
-    max-width: 290px;
+  .hero {
+    min-height: 660px;
   }
 
+  .hero-inner {
+    min-height: 660px;
+  }
 }
