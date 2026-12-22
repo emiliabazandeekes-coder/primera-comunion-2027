@@ -152,7 +152,7 @@ export default function HomePage() {
 
           <img
             className="hero-cloud cloud-two"
-            src="/images/Creamy%20Cartoon%20Cloud%20Pair.png"
+            src="/images/Creamy%20Cartoon%20Cloud%20Sticker.png"
             alt=""
             aria-hidden="true"
           />
