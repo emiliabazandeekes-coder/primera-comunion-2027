@@ -290,9 +290,9 @@ img {
 
 .wave {
   position: absolute;
-  bottom: -230px;
+  bottom: -260px;
   left: 0;
-  width: 100%;
+  width: 120%;
   height: 700px;
   object-fit: fill;
   z-index: 4;
