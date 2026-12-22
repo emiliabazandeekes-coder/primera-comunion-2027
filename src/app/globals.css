@@ -271,25 +271,47 @@ img {
   object-fit: contain;
   opacity: 1;
   pointer-events: none;
-  z-index: 6;
 }
 
-/* Nube izquierda: junto al logo */
+/* Nube izquierda: detrás del logo */
 
 .cloud-one {
-  left: -2%;
-  top: 115px;
-  width: 150px;
+  left: -25px;
+  top: 100px;
+  width: 190px;
+  z-index: 4;
 }
 
 /* Nube derecha: encima del mensaje */
 
 .cloud-two {
-  right: 17%;
-  top: 8px;
-  width: 150px;
+  right: 7%;
+  top: 10px;
+  width: 180px;
+  z-index: 4;
 }
 
+/* El contenido queda delante de la nube izquierda */
+
+.hero-copy,
+.hero-message {
+  position: relative;
+  z-index: 5;
+}
+
+@media (max-width: 700px) {
+  .cloud-one {
+    left: -35px;
+    top: 85px;
+    width: 125px;
+  }
+
+  .cloud-two {
+    right: -15px;
+    top: 20px;
+    width: 115px;
+  }
+}
 /* ========================================
    FRANJA ONDULADA
 ======================================== */
