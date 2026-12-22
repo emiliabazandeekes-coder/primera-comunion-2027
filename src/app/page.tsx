@@ -108,10 +108,6 @@ export default function HomePage() {
         <div className="hero-inner">
           {/* LADO IZQUIERDO: TÍTULO */}
           <div className="hero-copy">
-            <span className="hero-eyebrow">
-              Catequesis de
-            </span>
-
             <img
               className="hero-title-image"
               src="/images/Primera%20Comuni%C3%B3n%202027%20Badge%20(1).png"
