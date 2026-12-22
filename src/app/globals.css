@@ -263,36 +263,24 @@ img {
 
 /* NUBES DECORATIVAS */
 
-.hero-cloud {
-  position: absolute;
-  z-index: 2;
-  width: 150px;
-  height: auto;
-  object-fit: contain;
-  pointer-events: none;
-}
 
-.cloud-one {
-  position: absolute;
-  left: 29%;
-  top: 145px;
-  bottom: auto;
-  width: 75px;
-  height: auto;
-  opacity: 0.9;
-  z-index: 6;
-}
+  .hero-cloud {
+    width: 95px;
+  }
 
-.cloud-two {
-  position: absolute;
-  left: 63%;
-  top: 12px;
-  bottom: auto;
-  width: 75px;
-  height: auto;
-  opacity: 0.9;
-  z-index: 6;
-}
+  .cloud-one {
+    left: -12px;
+    top: 115px;
+    bottom: auto;
+    width: 105px;
+  }
+
+  .cloud-two {
+    right: -10px;
+    top: 35px;
+    bottom: auto;
+    width: 105px;
+  }
 /* FRANJA ONDULADA */
 
 .wave {
