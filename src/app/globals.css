@@ -273,21 +273,26 @@ img {
 }
 
 .cloud-one {
-  left: 3%;
-  top: 35px;
+  position: absolute;
+  left: 29%;
+  top: 145px;
   bottom: auto;
-  width: 135px;
+  width: 75px;
+  height: auto;
   opacity: 0.9;
   z-index: 6;
 }
 
 .cloud-two {
-  right: 1%;
-  top: 20px;
-  width: 165px;
-  opacity: 0.85;
+  position: absolute;
+  left: 63%;
+  top: 12px;
+  bottom: auto;
+  width: 75px;
+  height: auto;
+  opacity: 0.9;
+  z-index: 6;
 }
-
 /* FRANJA ONDULADA */
 
 .wave {
