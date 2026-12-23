@@ -1,5 +1,8 @@
 
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -8,6 +11,9 @@ import {
   Image as ImageIcon,
   Mail,
   ShoppingBag,
+  X,
+  Minus,
+  Plus,
 } from "lucide-react";
 
 const shortcuts = [
@@ -43,7 +49,15 @@ const shortcuts = [
 
 const poloSizes = ["XS", "S", "M", "L", "XL"];
 
-const accessories = [
+type Product = {
+  name: string;
+  image: string;
+  price: number;
+  category?: string;
+  sizes?: string[];
+};
+
+const accessories: Product[] = [
   {
     name: "Mochila de adolescentes",
     image: "/images/Burgundy%20Eucharist%20Drawstring%20BackpackTEENS.png",
@@ -82,107 +96,121 @@ const accessories = [
   },
 ];
 
-const teenBoys = [
+const teenBoys: Product[] = [
   {
     name: "Polo azul bebé",
     image: "/images/Baby%20Blue%20Polo%20with%20Chalice%20EmblemTEENSV.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo borgoña",
     image: "/images/Burgundy%20Polo%20with%20Chalice%20EmblemTEENSV.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo bordado",
     image: "/images/Embroidered%20Chalice%20Emblem%20PoloTEENSV.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo verde salvia",
     image: "/images/Sage%20Green%20Polo%20with%20Embroidered%20Chalice%20Emblem%20TEENSV.png",
     price: 45,
+    sizes: poloSizes,
   },
 ];
 
-const teenGirls = [
+const teenGirls: Product[] = [
   {
     name: "Polo rosa",
     image: "/images/Blush%20Pink%20Embroidered%20Emblem%20PoloTEENM.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo borgoña",
     image: "/images/Burgundy%20Youth%20Polo%20with%20Eucharistic%20EmblemTEENM.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo azul marino",
     image: "/images/Navy%20Polo%20with%20Chalice%20Emblem%20TEENM.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo verde salvia",
     image: "/images/Sage%20Green%20Eucharist%20Polo%20ShirtTEENM.png",
     price: 45,
+    sizes: poloSizes,
   },
 ];
 
-const kidsBoys = [
+const kidsBoys: Product[] = [
   {
     name: "Polo azul bebé",
     image: "/images/Baby%20Blue%20Chalice%20Emblem%20PoloKIDSV.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo borgoña",
     image: "/images/Burgundy%20Polo%20with%20Colorful%20Emblem%20KIDSV.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo bordado",
     image: "/images/Embroidered%20Communion%20Polo%20Shirt%20KIDSV.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo verde salvia",
     image: "/images/Sage%20Green%20Communion%20Polo%20ShirtKIDSV.png",
     price: 45,
+    sizes: poloSizes,
   },
 ];
 
-const kidsGirls = [
+const kidsGirls: Product[] = [
   {
     name: "Polo marrón chocolate",
     image: "/images/Chocolate%20Brown%20Girls%E2%80%99%20Embroidered%20Polo%20Shirt%20KIDSM.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo rosa empolvado",
     image: "/images/Dusty%20Pink%20Girls%E2%80%99%20Polo%20Shirt%20with%20EmblemKIDSM.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo lavanda",
     image: "/images/Lavender%20Girls%E2%80%99%20Polo%20with%20Chalice%20EmblemKIDSM.png",
     price: 45,
+    sizes: poloSizes,
   },
   {
     name: "Polo terracota",
     image: "/images/Terracotta%20Girls%E2%80%99%20Polo%20with%20Eucharistic%20EmblemKIDSM.png",
     price: 45,
+    sizes: poloSizes,
   },
 ];
 
-type Product = {
-  name: string;
-  image: string;
-  price: number;
-  category?: string;
-  sizes?: string[];
-};
-
-function ProductGrid({ products }: { products: Product[] }) {
+function ProductGrid({
+  products,
+  onOrder,
+}: {
+  products: Product[];
+  onOrder: (product: Product) => void;
+}) {
   return (
     <div className="product-grid">
       {products.map((product) => (
@@ -193,9 +221,7 @@ function ProductGrid({ products }: { products: Product[] }) {
 
           <div className="product-info">
             {product.category && (
-              <span className="product-category">
-                {product.category}
-              </span>
+              <span className="product-category">{product.category}</span>
             )}
 
             <h3>{product.name}</h3>
@@ -217,9 +243,14 @@ function ProductGrid({ products }: { products: Product[] }) {
               </div>
             )}
 
-            <span className="product-more">
-              Consulta disponibilidad <ArrowRight size={16} />
-            </span>
+            <button
+              type="button"
+              className="product-order-button"
+              onClick={() => onOrder(product)}
+            >
+              Consultar y pedir
+              <ArrowRight size={17} />
+            </button>
           </div>
         </article>
       ))}
@@ -228,25 +259,30 @@ function ProductGrid({ products }: { products: Product[] }) {
 }
 
 export default function HomePage() {
-  const teenBoysWithSizes = teenBoys.map((product) => ({
-    ...product,
-    sizes: poloSizes,
-  }));
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedSize, setSelectedSize] = useState("");
+  const [quantity, setQuantity] = useState(1);
 
-  const teenGirlsWithSizes = teenGirls.map((product) => ({
-    ...product,
-    sizes: poloSizes,
-  }));
+  const [parentName, setParentName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [childName, setChildName] = useState("");
+  const [notes, setNotes] = useState("");
 
-  const kidsBoysWithSizes = kidsBoys.map((product) => ({
-    ...product,
-    sizes: poloSizes,
-  }));
+  function openOrder(product: Product) {
+    setSelectedProduct(product);
+    setSelectedSize("");
+    setQuantity(1);
+    setParentName("");
+    setPhone("");
+    setEmail("");
+    setChildName("");
+    setNotes("");
+  }
 
-  const kidsGirlsWithSizes = kidsGirls.map((product) => ({
-    ...product,
-    sizes: poloSizes,
-  }));
+  function closeOrder() {
+    setSelectedProduct(null);
+  }
 
   return (
     <main>
@@ -265,27 +301,22 @@ export default function HomePage() {
               <HomeIcon size={20} />
               Inicio
             </a>
-
             <a href="#programa">
               <BookOpen size={21} />
               Nuestro Programa
             </a>
-
             <a href="#catalogo">
               <ShoppingBag size={21} />
               Tienda
             </a>
-
             <a href="#calendario">
               <CalendarDays size={21} />
               Calendario
             </a>
-
             <a href="#galeria">
               <ImageIcon size={21} />
               Galería
             </a>
-
             <a href="#contacto">
               <Mail size={21} />
               Contacto
@@ -320,7 +351,6 @@ export default function HomePage() {
                 Conoce el programa
                 <ArrowRight size={18} />
               </a>
-
               <a className="hero-text-link" href="#catalogo">
                 Ver materiales
               </a>
@@ -347,7 +377,6 @@ export default function HomePage() {
             alt=""
             aria-hidden="true"
           />
-
           <img
             className="hero-cloud cloud-two"
             src="/images/Creamy%20Cartoon%20Cloud%20Sticker.png"
@@ -369,12 +398,10 @@ export default function HomePage() {
         {shortcuts.map(({ icon: Icon, title, text, href, tone }) => (
           <a className={`shortcut ${tone}`} href={href} key={title}>
             <Icon className="shortcut-icon" strokeWidth={1.8} />
-
             <div className="shortcut-copy">
               <h2>{title}</h2>
               <p>{text}</p>
             </div>
-
             <span className="shortcut-arrow">
               <ArrowRight size={19} />
             </span>
@@ -424,7 +451,6 @@ export default function HomePage() {
             Todo lo que necesitas para vivir esta hermosa
             experiencia de fe.
           </p>
-
           <a className="pack-button" href="#catalogo">
             Ver pack completo
             <ArrowRight size={20} />
@@ -448,7 +474,7 @@ export default function HomePage() {
             <span className="eyebrow">Para todos</span>
             <h2>Mochilas y accesorios</h2>
           </div>
-          <ProductGrid products={accessories} />
+          <ProductGrid products={accessories} onOrder={openOrder} />
         </section>
 
         <section className="catalog-category">
@@ -456,7 +482,7 @@ export default function HomePage() {
             <span className="eyebrow">Adolescentes</span>
             <h2>Polos para varones</h2>
           </div>
-          <ProductGrid products={teenBoysWithSizes} />
+          <ProductGrid products={teenBoys} onOrder={openOrder} />
         </section>
 
         <section className="catalog-category">
@@ -464,7 +490,7 @@ export default function HomePage() {
             <span className="eyebrow">Adolescentes</span>
             <h2>Polos para mujeres</h2>
           </div>
-          <ProductGrid products={teenGirlsWithSizes} />
+          <ProductGrid products={teenGirls} onOrder={openOrder} />
         </section>
 
         <section className="catalog-category">
@@ -472,7 +498,7 @@ export default function HomePage() {
             <span className="eyebrow">Niños</span>
             <h2>Polos para varones</h2>
           </div>
-          <ProductGrid products={kidsBoysWithSizes} />
+          <ProductGrid products={kidsBoys} onOrder={openOrder} />
         </section>
 
         <section className="catalog-category">
@@ -480,7 +506,7 @@ export default function HomePage() {
             <span className="eyebrow">Niñas</span>
             <h2>Polos para mujeres</h2>
           </div>
-          <ProductGrid products={kidsGirlsWithSizes} />
+          <ProductGrid products={kidsGirls} onOrder={openOrder} />
         </section>
       </section>
 
@@ -493,17 +519,14 @@ export default function HomePage() {
             Consulta las fechas y actividades importantes
             de nuestro camino de preparación.
           </p>
-
           <div className="event-row">
             <b>Marzo 2027</b>
             <span>Inicio de catequesis</span>
           </div>
-
           <div className="event-row">
             <b>Octubre 2027</b>
             <span>Jornada familiar</span>
           </div>
-
           <div className="event-row">
             <b>Noviembre 2027</b>
             <span>Preparación final</span>
@@ -517,7 +540,6 @@ export default function HomePage() {
             Muy pronto compartiremos fotografías y momentos
             de nuestra preparación.
           </p>
-
           <div className="gallery-placeholder">
             ✦ Un camino de fe, amistad y alegría ✦
           </div>
@@ -532,7 +554,6 @@ export default function HomePage() {
           Escríbenos para recibir información sobre el programa,
           los materiales y el pack de Primera Comunión 2027.
         </p>
-
         <Link href="/login" className="pack-button">
           Acceder al portal familiar
           <ArrowRight size={20} />
@@ -545,6 +566,165 @@ export default function HomePage() {
         <br />
         Un encuentro con Jesús que quedará en el corazón.
       </footer>
+
+      {/* FORMULARIO DE PEDIDO */}
+      {selectedProduct && (
+        <div className="order-overlay" onClick={closeOrder}>
+          <section
+            className="order-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="order-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="order-close"
+              onClick={closeOrder}
+              aria-label="Cerrar formulario"
+            >
+              <X size={22} />
+            </button>
+
+            <span className="eyebrow">Tienda oficial</span>
+            <h2 id="order-title">Solicitar producto</h2>
+            <p className="order-intro">
+              Completa tus datos. Nuestro equipo se comunicará contigo
+              para confirmar tu pedido.
+            </p>
+
+            <div className="order-product">
+              <img src={selectedProduct.image} alt={selectedProduct.name} />
+              <div>
+                <strong>{selectedProduct.name}</strong>
+                <span>S/ {selectedProduct.price.toFixed(2)}</span>
+              </div>
+            </div>
+
+            <form
+              className="order-form"
+              onSubmit={(event) => {
+                event.preventDefault();
+              }}
+            >
+              {selectedProduct.sizes && (
+                <fieldset className="order-fieldset">
+                  <legend>Selecciona una talla</legend>
+                  <div className="order-size-options">
+                    {selectedProduct.sizes.map((size) => (
+                      <button
+                        type="button"
+                        key={size}
+                        className={`order-size-button ${
+                          selectedSize === size ? "selected" : ""
+                        }`}
+                        onClick={() => setSelectedSize(size)}
+                        aria-pressed={selectedSize === size}
+                      >
+                        {size}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+
+              <label>
+                Cantidad
+                <div className="quantity-control">
+                  <button
+                    type="button"
+                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    aria-label="Reducir cantidad"
+                  >
+                    <Minus size={16} />
+                  </button>
+                  <span>{quantity}</span>
+                  <button
+                    type="button"
+                    onClick={() => setQuantity(quantity + 1)}
+                    aria-label="Aumentar cantidad"
+                  >
+                    <Plus size={16} />
+                  </button>
+                </div>
+              </label>
+
+              <label>
+                Nombre completo del apoderado
+                <input
+                  required
+                  value={parentName}
+                  onChange={(event) => setParentName(event.target.value)}
+                  placeholder="Escribe tu nombre completo"
+                />
+              </label>
+
+              <label>
+                Número de celular
+                <input
+                  required
+                  type="tel"
+                  value={phone}
+                  onChange={(event) => setPhone(event.target.value)}
+                  placeholder="Ej. 999 999 999"
+                />
+              </label>
+
+              <label>
+                Correo electrónico
+                <input
+                  required
+                  type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="tucorreo@ejemplo.com"
+                />
+              </label>
+
+              <label>
+                Nombre del niño o adolescente
+                <input
+                  required
+                  value={childName}
+                  onChange={(event) => setChildName(event.target.value)}
+                  placeholder="Nombre del participante"
+                />
+              </label>
+
+              <label>
+                Observaciones (opcional)
+                <textarea
+                  value={notes}
+                  onChange={(event) => setNotes(event.target.value)}
+                  placeholder="¿Deseas indicarnos algo más?"
+                  rows={3}
+                />
+              </label>
+
+              <div className="order-total">
+                <span>Total referencial</span>
+                <strong>
+                  S/ {(selectedProduct.price * quantity).toFixed(2)}
+                </strong>
+              </div>
+
+              <button
+                type="submit"
+                className="order-submit-button"
+                disabled={Boolean(selectedProduct.sizes && !selectedSize)}
+              >
+                Continuar con mi pedido
+                <ArrowRight size={18} />
+              </button>
+
+              <p className="order-note">
+                Tu solicitud quedará pendiente de confirmación.
+                Nuestro equipo se comunicará contigo.
+              </p>
+            </form>
+          </section>
+        </div>
+      )}
     </main>
   );
 }
