@@ -1310,3 +1310,227 @@ img {
     height: 240px;
   }
 }
+
+/* =================================
+   FORMULARIO DE PEDIDOS
+================================= */
+
+.order-page {
+  min-height: 100vh;
+  padding: 55px 20px 85px;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(255, 219, 112, .28), transparent 32%),
+    radial-gradient(ellipse at 90% 85%, rgba(255, 151, 0, .12), transparent 30%),
+    var(--cream);
+  color: var(--brown);
+}
+
+.order-container {
+  width: min(100%, 790px);
+  margin: 0 auto;
+}
+
+.order-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brown);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 35px;
+  transition: color .2s ease;
+}
+
+.order-back:hover {
+  color: var(--red);
+}
+
+.order-heading {
+  text-align: center;
+  margin: 0 auto 35px;
+  max-width: 600px;
+}
+
+.order-eyebrow {
+  display: inline-block;
+  padding: 9px 17px;
+  border-radius: 30px;
+  background: #ffe4a5;
+  color: #8b4a18;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.order-heading h1 {
+  margin: 17px 0 12px;
+  color: var(--red);
+  font-size: clamp(34px, 6vw, 49px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.order-heading p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.order-form {
+  background: #fffdf8;
+  border: 1px solid rgba(99, 41, 30, .09);
+  border-radius: 26px;
+  padding: 38px 42px;
+  box-shadow: 0 18px 55px rgba(99, 41, 30, .09);
+}
+
+.order-form h2 {
+  color: var(--brown);
+  font-size: 21px;
+  font-weight: 900;
+  margin: 0 0 23px;
+}
+
+.order-form label {
+  display: block;
+  color: #684337;
+  font-size: 13px;
+  font-weight: 800;
+  margin: 19px 0 8px;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid #eadccc;
+  border-radius: 12px;
+  background: #fffaf2;
+  color: var(--brown);
+  padding: 14px 15px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.order-form input::placeholder,
+.order-form textarea::placeholder {
+  color: #aa9889;
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus {
+  border-color: var(--orange);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(255, 151, 0, .12);
+}
+
+.order-form textarea {
+  resize: vertical;
+  min-height: 105px;
+}
+
+.order-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.order-fields-row > div {
+  min-width: 0;
+}
+
+.order-divider {
+  height: 1px;
+  background: #f0e4d5;
+  margin: 32px 0;
+}
+
+.order-notice {
+  margin-top: 26px;
+  padding: 19px 20px;
+  border-radius: 15px;
+  background: #fff3d8;
+  border: 1px solid #f4d99c;
+  color: #72502b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.order-notice strong {
+  color: #9b541b;
+}
+
+.order-submit {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 17px 22px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--orange), #f47b00);
+  color: white;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(244, 123, 0, .22);
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+
+.order-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(244, 123, 0, .3);
+}
+
+.order-submit:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.order-message {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #edf7e9;
+  color: #376b35;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.order-required {
+  margin: 15px 0 0;
+  text-align: center;
+  color: #9b8879;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .order-page {
+    padding: 30px 14px 55px;
+  }
+
+  .order-back {
+    margin-bottom: 25px;
+  }
+
+  .order-form {
+    padding: 25px 19px;
+    border-radius: 20px;
+  }
+
+  .order-fields-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .order-heading p {
+    font-size: 14px;
+  }
+}
