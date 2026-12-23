@@ -22,7 +22,7 @@ const shortcuts = [
     icon: ShoppingBag,
     title: "Tienda",
     text: "Adquiere el pack y otros materiales.",
-    href: "#tienda",
+    href: "#catalogo",
     tone: "peach",
   },
   {
@@ -41,17 +41,149 @@ const shortcuts = [
   },
 ];
 
+const accessories = [
+  {
+    name: "Mochila de adolescentes",
+    image: "/images/Burgundy%20Eucharist%20Drawstring%20BackpackTEENS.png",
+    category: "Mochilas",
+  },
+  {
+    name: "Mochila infantil",
+    image: "/images/Catequesis%20de%20Primera%20Comuni%C3%B3n%20BackpackKIDS.png",
+    category: "Mochilas",
+  },
+  {
+    name: "Libro de Primera Comunión",
+    image: "/images/Colorful%20First%20Communion%202027%20Book%20Cover%20KIDS.png",
+    category: "Libros",
+  },
+  {
+    name: "Botella térmica",
+    image: "/images/Communion%20Emblem%20Insulated%20Bottle.png",
+    category: "Botellas",
+  },
+  {
+    name: "Cartuchera infantil",
+    image: "/images/Cream%20Eucharist%20Emblem%20Pencil%20PouchKIDS.png",
+    category: "Cartucheras",
+  },
+  {
+    name: "Cartuchera adolescente",
+    image: "/images/Navy%20Canvas%20Chalice%20Pencil%20PouchTEENS.png",
+    category: "Cartucheras",
+  },
+];
+
+const teenBoys = [
+  {
+    name: "Polo azul bebé",
+    image: "/images/Baby%20Blue%20Polo%20with%20Chalice%20EmblemTEENSV.png",
+  },
+  {
+    name: "Polo borgoña",
+    image: "/images/Burgundy%20Polo%20with%20Chalice%20EmblemTEENSV.png",
+  },
+  {
+    name: "Polo bordado",
+    image: "/images/Embroidered%20Chalice%20Emblem%20PoloTEENSV.png",
+  },
+  {
+    name: "Polo verde salvia",
+    image: "/images/Sage%20Green%20Polo%20with%20Embroidered%20Chalice%20Emblem%20TEENSV.png",
+  },
+];
+
+const teenGirls = [
+  {
+    name: "Polo rosa",
+    image: "/images/Blush%20Pink%20Embroidered%20Emblem%20PoloTEENM.png",
+  },
+  {
+    name: "Polo borgoña",
+    image: "/images/Burgundy%20Youth%20Polo%20with%20Eucharistic%20EmblemTEENM.png",
+  },
+  {
+    name: "Polo azul marino",
+    image: "/images/Navy%20Polo%20with%20Chalice%20Emblem%20TEENM.png",
+  },
+  {
+    name: "Polo verde salvia",
+    image: "/images/Sage%20Green%20Eucharist%20Polo%20ShirtTEENM.png",
+  },
+];
+
+const kidsBoys = [
+  {
+    name: "Polo azul bebé",
+    image: "/images/Baby%20Blue%20Chalice%20Emblem%20PoloKIDSV.png",
+  },
+  {
+    name: "Polo borgoña",
+    image: "/images/Burgundy%20Polo%20with%20Colorful%20Emblem%20KIDSV.png",
+  },
+  {
+    name: "Polo bordado",
+    image: "/images/Embroidered%20Communion%20Polo%20Shirt%20KIDSV.png",
+  },
+  {
+    name: "Polo verde salvia",
+    image: "/images/Sage%20Green%20Communion%20Polo%20ShirtKIDSV.png",
+  },
+];
+
+const kidsGirls = [
+  {
+    name: "Polo marrón chocolate",
+    image: "/images/Chocolate%20Brown%20Girls%E2%80%99%20Embroidered%20Polo%20Shirt%20KIDSM.png",
+  },
+  {
+    name: "Polo rosa empolvado",
+    image: "/images/Dusty%20Pink%20Girls%E2%80%99%20Polo%20Shirt%20with%20EmblemKIDSM.png",
+  },
+  {
+    name: "Polo lavanda",
+    image: "/images/Lavender%20Girls%E2%80%99%20Polo%20with%20Chalice%20EmblemKIDSM.png",
+  },
+  {
+    name: "Polo terracota",
+    image: "/images/Terracotta%20Girls%E2%80%99%20Polo%20with%20Eucharistic%20EmblemKIDSM.png",
+  },
+];
+
+function ProductGrid({
+  products,
+}: {
+  products: { name: string; image: string; category?: string }[];
+}) {
+  return (
+    <div className="product-grid">
+      {products.map((product) => (
+        <article className="product-card" key={product.name}>
+          <div className="product-image">
+            <img src={product.image} alt={product.name} />
+          </div>
+          <div className="product-info">
+            {product.category && (
+              <span className="product-category">{product.category}</span>
+            )}
+            <h3>{product.name}</h3>
+            <span className="product-more">
+              Próximamente <ArrowRight size={16} />
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export default function HomePage() {
   return (
     <main>
       {/* NAVEGACIÓN */}
       <header className="topbar">
         <div className="topbar-inner">
-          <Link
-            className="brand"
-            href="/"
-            aria-label="Primera Comunión 2027"
-          >
+          <Link className="brand" href="/" aria-label="Primera Comunión 2027">
             <img
               src="/images/Primera%20Comuni%C3%B3n%202027%20Badge.png"
               alt="Primera Comunión 2027"
@@ -63,27 +195,22 @@ export default function HomePage() {
               <HomeIcon size={20} />
               Inicio
             </a>
-
             <a href="#programa">
               <BookOpen size={21} />
               Nuestro Programa
             </a>
-
-            <a href="#tienda">
+            <a href="#catalogo">
               <ShoppingBag size={21} />
               Tienda
             </a>
-
             <a href="#calendario">
               <CalendarDays size={21} />
               Calendario
             </a>
-
             <a href="#galeria">
               <ImageIcon size={21} />
               Galería
             </a>
-
             <a href="#contacto">
               <Mail size={21} />
               Contacto
@@ -106,7 +233,6 @@ export default function HomePage() {
         />
 
         <div className="hero-inner">
-          {/* LADO IZQUIERDO: TÍTULO */}
           <div className="hero-copy">
             <img
               className="hero-title-image"
@@ -119,14 +245,12 @@ export default function HomePage() {
                 Conoce el programa
                 <ArrowRight size={18} />
               </a>
-
-              <a className="hero-text-link" href="#tienda">
+              <a className="hero-text-link" href="#catalogo">
                 Ver materiales
               </a>
             </div>
           </div>
 
-          {/* CENTRO: JESÚS */}
           <div className="hero-jesus">
             <img
               src="/images/Jesus%20with%20Eucharist%20and%20Communion%20Symbols.png"
@@ -134,7 +258,6 @@ export default function HomePage() {
             />
           </div>
 
-          {/* LADO DERECHO: MENSAJE PNG */}
           <div className="hero-message">
             <img
               src="/images/Un%20Encuentro%20Con%20Jes%C3%BAs.png"
@@ -142,7 +265,6 @@ export default function HomePage() {
             />
           </div>
 
-          {/* NUBES DECORATIVAS */}
           <img
             className="hero-cloud cloud-one"
             src="/images/Creamy%20Cartoon%20Cloud%20Sticker.png"
@@ -158,7 +280,6 @@ export default function HomePage() {
           />
         </div>
 
-        {/* FRANJA ONDULADA */}
         <img
           className="wave"
           src="/images/Cream%20Wavy%20Decorative%20Banner.png"
@@ -169,42 +290,25 @@ export default function HomePage() {
 
       {/* ACCESOS RÁPIDOS */}
       <section className="shortcut-grid" aria-label="Accesos rápidos">
-        {shortcuts.map(
-          ({ icon: Icon, title, text, href, tone }) => (
-            <a
-              className={`shortcut ${tone}`}
-              href={href}
-              key={title}
-            >
-              <Icon
-                className="shortcut-icon"
-                strokeWidth={1.8}
-              />
-
-              <div className="shortcut-copy">
-                <h2>{title}</h2>
-                <p>{text}</p>
-              </div>
-
-              <span className="shortcut-arrow">
-                <ArrowRight size={19} />
-              </span>
-            </a>
-          )
-        )}
+        {shortcuts.map(({ icon: Icon, title, text, href, tone }) => (
+          <a className={`shortcut ${tone}`} href={href} key={title}>
+            <Icon className="shortcut-icon" strokeWidth={1.8} />
+            <div className="shortcut-copy">
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </div>
+            <span className="shortcut-arrow">
+              <ArrowRight size={19} />
+            </span>
+          </a>
+        ))}
       </section>
 
       {/* PROGRAMA */}
       <section className="program-section" id="programa">
         <div className="section-heading">
-          <span className="eyebrow">
-            Caminamos juntos
-          </span>
-
-          <h2>
-            Un año para conocer y amar a Jesús
-          </h2>
-
+          <span className="eyebrow">Caminamos juntos</span>
+          <h2>Un año para conocer y amar a Jesús</h2>
           <p>
             La catequesis de Primera Comunión 2027 acompaña
             a los niños y sus familias en la preparación para
@@ -213,17 +317,9 @@ export default function HomePage() {
         </div>
 
         <div className="program-points">
-          <span>
-            ✦ Encuentros de formación y oración
-          </span>
-
-          <span>
-            ✦ Aprendizaje de la Biblia y los sacramentos
-          </span>
-
-          <span>
-            ✦ Actividades para vivir la fe en familia
-          </span>
+          <span>✦ Encuentros de formación y oración</span>
+          <span>✦ Aprendizaje de la Biblia y los sacramentos</span>
+          <span>✦ Actividades para vivir la fe en familia</span>
         </div>
 
         <img
@@ -234,8 +330,8 @@ export default function HomePage() {
         />
       </section>
 
-      {/* TIENDA Y PACK OFICIAL */}
-      <section className="pack-section" id="tienda">
+      {/* PACK OFICIAL */}
+      <section className="pack-section">
         <div className="pack-art">
           <img
             src="/images/Catequesis%20de%20Primera%20Comuni%C3%B3n%202027%20Set.png"
@@ -244,48 +340,88 @@ export default function HomePage() {
         </div>
 
         <div className="pack-copy">
-          <span className="pack-ribbon">
-            Pack Oficial
-          </span>
-
+          <span className="pack-ribbon">Pack Oficial</span>
           <h2>Primera Comunión 2027</h2>
-
           <p>
             Todo lo que necesitas para vivir esta hermosa
             experiencia de fe.
           </p>
-
-          <Link className="pack-button" href="/login">
+          <a className="pack-button" href="#catalogo">
             Ver pack completo
             <ArrowRight size={20} />
-          </Link>
+          </a>
         </div>
+      </section>
+
+      {/* NUEVO CATÁLOGO */}
+      <section className="catalog-section" id="catalogo">
+        <div className="section-heading">
+          <span className="eyebrow">Tienda oficial</span>
+          <h2>Encuentra tus materiales</h2>
+          <p>
+            Descubre los polos y accesorios de Primera Comunión 2027.
+            Elige la categoría que deseas conocer.
+          </p>
+        </div>
+
+        <section className="catalog-category">
+          <div className="catalog-heading">
+            <span className="eyebrow">Para todos</span>
+            <h2>Mochilas y accesorios</h2>
+          </div>
+          <ProductGrid products={accessories} />
+        </section>
+
+        <section className="catalog-category">
+          <div className="catalog-heading">
+            <span className="eyebrow">Adolescentes</span>
+            <h2>Polos para varones</h2>
+          </div>
+          <ProductGrid products={teenBoys} />
+        </section>
+
+        <section className="catalog-category">
+          <div className="catalog-heading">
+            <span className="eyebrow">Adolescentes</span>
+            <h2>Polos para mujeres</h2>
+          </div>
+          <ProductGrid products={teenGirls} />
+        </section>
+
+        <section className="catalog-category">
+          <div className="catalog-heading">
+            <span className="eyebrow">Niños</span>
+            <h2>Polos para varones</h2>
+          </div>
+          <ProductGrid products={kidsBoys} />
+        </section>
+
+        <section className="catalog-category">
+          <div className="catalog-heading">
+            <span className="eyebrow">Niñas</span>
+            <h2>Polos para mujeres</h2>
+          </div>
+          <ProductGrid products={kidsGirls} />
+        </section>
       </section>
 
       {/* CALENDARIO Y GALERÍA */}
       <section className="lower-sections">
         <div id="calendario">
-          <span className="eyebrow">
-            Organiza tu camino
-          </span>
-
+          <span className="eyebrow">Organiza tu camino</span>
           <h2>Calendario de catequesis</h2>
-
           <p>
             Consulta las fechas y actividades importantes
             de nuestro camino de preparación.
           </p>
-
           <div className="event-row">
             <b>Marzo 2027</b>
             <span>Inicio de catequesis</span>
           </div>
-
           <div className="event-row">
             <b>Octubre 2027</b>
             <span>Jornada familiar</span>
           </div>
-
           <div className="event-row">
             <b>Noviembre 2027</b>
             <span>Preparación final</span>
@@ -293,17 +429,12 @@ export default function HomePage() {
         </div>
 
         <div id="galeria">
-          <span className="eyebrow">
-            Nuestros recuerdos
-          </span>
-
+          <span className="eyebrow">Nuestros recuerdos</span>
           <h2>Galería de actividades</h2>
-
           <p>
             Muy pronto compartiremos fotografías y momentos
             de nuestra preparación.
           </p>
-
           <div className="gallery-placeholder">
             ✦ Un camino de fe, amistad y alegría ✦
           </div>
@@ -312,17 +443,12 @@ export default function HomePage() {
 
       {/* CONTACTO */}
       <section className="contact-section" id="contacto">
-        <span className="eyebrow">
-          Estamos para acompañarte
-        </span>
-
+        <span className="eyebrow">Estamos para acompañarte</span>
         <h2>¿Tienes alguna consulta?</h2>
-
         <p>
           Escríbenos para recibir información sobre el programa,
           los materiales y el pack de Primera Comunión 2027.
         </p>
-
         <Link href="/login" className="pack-button">
           Acceder al portal familiar
           <ArrowRight size={20} />
