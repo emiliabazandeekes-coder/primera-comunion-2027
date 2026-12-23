@@ -41,36 +41,44 @@ const shortcuts = [
   },
 ];
 
+const poloSizes = ["XS", "S", "M", "L", "XL"];
+
 const accessories = [
   {
     name: "Mochila de adolescentes",
     image: "/images/Burgundy%20Eucharist%20Drawstring%20BackpackTEENS.png",
     category: "Mochilas",
+    price: 40,
   },
   {
     name: "Mochila infantil",
     image: "/images/Catequesis%20de%20Primera%20Comuni%C3%B3n%20BackpackKIDS.png",
     category: "Mochilas",
+    price: 40,
   },
   {
     name: "Libro de Primera Comunión",
     image: "/images/Colorful%20First%20Communion%202027%20Book%20Cover%20KIDS.png",
     category: "Libros",
+    price: 35,
   },
   {
     name: "Botella térmica",
     image: "/images/Communion%20Emblem%20Insulated%20Bottle.png",
     category: "Botellas",
+    price: 30,
   },
   {
     name: "Cartuchera infantil",
     image: "/images/Cream%20Eucharist%20Emblem%20Pencil%20PouchKIDS.png",
     category: "Cartucheras",
+    price: 25,
   },
   {
     name: "Cartuchera adolescente",
     image: "/images/Navy%20Canvas%20Chalice%20Pencil%20PouchTEENS.png",
     category: "Cartucheras",
+    price: 25,
   },
 ];
 
@@ -78,18 +86,22 @@ const teenBoys = [
   {
     name: "Polo azul bebé",
     image: "/images/Baby%20Blue%20Polo%20with%20Chalice%20EmblemTEENSV.png",
+    price: 45,
   },
   {
     name: "Polo borgoña",
     image: "/images/Burgundy%20Polo%20with%20Chalice%20EmblemTEENSV.png",
+    price: 45,
   },
   {
     name: "Polo bordado",
     image: "/images/Embroidered%20Chalice%20Emblem%20PoloTEENSV.png",
+    price: 45,
   },
   {
     name: "Polo verde salvia",
     image: "/images/Sage%20Green%20Polo%20with%20Embroidered%20Chalice%20Emblem%20TEENSV.png",
+    price: 45,
   },
 ];
 
@@ -97,18 +109,22 @@ const teenGirls = [
   {
     name: "Polo rosa",
     image: "/images/Blush%20Pink%20Embroidered%20Emblem%20PoloTEENM.png",
+    price: 45,
   },
   {
     name: "Polo borgoña",
     image: "/images/Burgundy%20Youth%20Polo%20with%20Eucharistic%20EmblemTEENM.png",
+    price: 45,
   },
   {
     name: "Polo azul marino",
     image: "/images/Navy%20Polo%20with%20Chalice%20Emblem%20TEENM.png",
+    price: 45,
   },
   {
     name: "Polo verde salvia",
     image: "/images/Sage%20Green%20Eucharist%20Polo%20ShirtTEENM.png",
+    price: 45,
   },
 ];
 
@@ -116,18 +132,22 @@ const kidsBoys = [
   {
     name: "Polo azul bebé",
     image: "/images/Baby%20Blue%20Chalice%20Emblem%20PoloKIDSV.png",
+    price: 45,
   },
   {
     name: "Polo borgoña",
     image: "/images/Burgundy%20Polo%20with%20Colorful%20Emblem%20KIDSV.png",
+    price: 45,
   },
   {
     name: "Polo bordado",
     image: "/images/Embroidered%20Communion%20Polo%20Shirt%20KIDSV.png",
+    price: 45,
   },
   {
     name: "Polo verde salvia",
     image: "/images/Sage%20Green%20Communion%20Polo%20ShirtKIDSV.png",
+    price: 45,
   },
 ];
 
@@ -135,40 +155,70 @@ const kidsGirls = [
   {
     name: "Polo marrón chocolate",
     image: "/images/Chocolate%20Brown%20Girls%E2%80%99%20Embroidered%20Polo%20Shirt%20KIDSM.png",
+    price: 45,
   },
   {
     name: "Polo rosa empolvado",
     image: "/images/Dusty%20Pink%20Girls%E2%80%99%20Polo%20Shirt%20with%20EmblemKIDSM.png",
+    price: 45,
   },
   {
     name: "Polo lavanda",
     image: "/images/Lavender%20Girls%E2%80%99%20Polo%20with%20Chalice%20EmblemKIDSM.png",
+    price: 45,
   },
   {
     name: "Polo terracota",
     image: "/images/Terracotta%20Girls%E2%80%99%20Polo%20with%20Eucharistic%20EmblemKIDSM.png",
+    price: 45,
   },
 ];
 
-function ProductGrid({
-  products,
-}: {
-  products: { name: string; image: string; category?: string }[];
-}) {
+type Product = {
+  name: string;
+  image: string;
+  price: number;
+  category?: string;
+  sizes?: string[];
+};
+
+function ProductGrid({ products }: { products: Product[] }) {
   return (
     <div className="product-grid">
       {products.map((product) => (
         <article className="product-card" key={product.name}>
           <div className="product-image">
-            <img src={product.image} alt={product.name} />
+            <img src={product.image} alt={product.name} loading="lazy" />
           </div>
+
           <div className="product-info">
             {product.category && (
-              <span className="product-category">{product.category}</span>
+              <span className="product-category">
+                {product.category}
+              </span>
             )}
+
             <h3>{product.name}</h3>
+
+            <p className="product-price">
+              S/ {product.price.toFixed(2)}
+            </p>
+
+            {product.sizes && (
+              <div className="product-sizes">
+                <span className="sizes-label">Tallas disponibles</span>
+                <div className="sizes-list">
+                  {product.sizes.map((size) => (
+                    <span className="size-chip" key={size}>
+                      {size}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <span className="product-more">
-              Próximamente <ArrowRight size={16} />
+              Consulta disponibilidad <ArrowRight size={16} />
             </span>
           </div>
         </article>
@@ -178,6 +228,26 @@ function ProductGrid({
 }
 
 export default function HomePage() {
+  const teenBoysWithSizes = teenBoys.map((product) => ({
+    ...product,
+    sizes: poloSizes,
+  }));
+
+  const teenGirlsWithSizes = teenGirls.map((product) => ({
+    ...product,
+    sizes: poloSizes,
+  }));
+
+  const kidsBoysWithSizes = kidsBoys.map((product) => ({
+    ...product,
+    sizes: poloSizes,
+  }));
+
+  const kidsGirlsWithSizes = kidsGirls.map((product) => ({
+    ...product,
+    sizes: poloSizes,
+  }));
+
   return (
     <main>
       {/* NAVEGACIÓN */}
@@ -195,22 +265,27 @@ export default function HomePage() {
               <HomeIcon size={20} />
               Inicio
             </a>
+
             <a href="#programa">
               <BookOpen size={21} />
               Nuestro Programa
             </a>
+
             <a href="#catalogo">
               <ShoppingBag size={21} />
               Tienda
             </a>
+
             <a href="#calendario">
               <CalendarDays size={21} />
               Calendario
             </a>
+
             <a href="#galeria">
               <ImageIcon size={21} />
               Galería
             </a>
+
             <a href="#contacto">
               <Mail size={21} />
               Contacto
@@ -245,6 +320,7 @@ export default function HomePage() {
                 Conoce el programa
                 <ArrowRight size={18} />
               </a>
+
               <a className="hero-text-link" href="#catalogo">
                 Ver materiales
               </a>
@@ -293,10 +369,12 @@ export default function HomePage() {
         {shortcuts.map(({ icon: Icon, title, text, href, tone }) => (
           <a className={`shortcut ${tone}`} href={href} key={title}>
             <Icon className="shortcut-icon" strokeWidth={1.8} />
+
             <div className="shortcut-copy">
               <h2>{title}</h2>
               <p>{text}</p>
             </div>
+
             <span className="shortcut-arrow">
               <ArrowRight size={19} />
             </span>
@@ -346,6 +424,7 @@ export default function HomePage() {
             Todo lo que necesitas para vivir esta hermosa
             experiencia de fe.
           </p>
+
           <a className="pack-button" href="#catalogo">
             Ver pack completo
             <ArrowRight size={20} />
@@ -353,14 +432,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* NUEVO CATÁLOGO */}
+      {/* CATÁLOGO */}
       <section className="catalog-section" id="catalogo">
         <div className="section-heading">
           <span className="eyebrow">Tienda oficial</span>
           <h2>Encuentra tus materiales</h2>
           <p>
             Descubre los polos y accesorios de Primera Comunión 2027.
-            Elige la categoría que deseas conocer.
+            Elige los productos que acompañarán este camino de fe.
           </p>
         </div>
 
@@ -377,7 +456,7 @@ export default function HomePage() {
             <span className="eyebrow">Adolescentes</span>
             <h2>Polos para varones</h2>
           </div>
-          <ProductGrid products={teenBoys} />
+          <ProductGrid products={teenBoysWithSizes} />
         </section>
 
         <section className="catalog-category">
@@ -385,7 +464,7 @@ export default function HomePage() {
             <span className="eyebrow">Adolescentes</span>
             <h2>Polos para mujeres</h2>
           </div>
-          <ProductGrid products={teenGirls} />
+          <ProductGrid products={teenGirlsWithSizes} />
         </section>
 
         <section className="catalog-category">
@@ -393,7 +472,7 @@ export default function HomePage() {
             <span className="eyebrow">Niños</span>
             <h2>Polos para varones</h2>
           </div>
-          <ProductGrid products={kidsBoys} />
+          <ProductGrid products={kidsBoysWithSizes} />
         </section>
 
         <section className="catalog-category">
@@ -401,7 +480,7 @@ export default function HomePage() {
             <span className="eyebrow">Niñas</span>
             <h2>Polos para mujeres</h2>
           </div>
-          <ProductGrid products={kidsGirls} />
+          <ProductGrid products={kidsGirlsWithSizes} />
         </section>
       </section>
 
@@ -414,14 +493,17 @@ export default function HomePage() {
             Consulta las fechas y actividades importantes
             de nuestro camino de preparación.
           </p>
+
           <div className="event-row">
             <b>Marzo 2027</b>
             <span>Inicio de catequesis</span>
           </div>
+
           <div className="event-row">
             <b>Octubre 2027</b>
             <span>Jornada familiar</span>
           </div>
+
           <div className="event-row">
             <b>Noviembre 2027</b>
             <span>Preparación final</span>
@@ -435,6 +517,7 @@ export default function HomePage() {
             Muy pronto compartiremos fotografías y momentos
             de nuestra preparación.
           </p>
+
           <div className="gallery-placeholder">
             ✦ Un camino de fe, amistad y alegría ✦
           </div>
@@ -449,6 +532,7 @@ export default function HomePage() {
           Escríbenos para recibir información sobre el programa,
           los materiales y el pack de Primera Comunión 2027.
         </p>
+
         <Link href="/login" className="pack-button">
           Acceder al portal familiar
           <ArrowRight size={20} />
