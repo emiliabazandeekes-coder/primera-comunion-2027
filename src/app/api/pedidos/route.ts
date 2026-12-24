@@ -40,23 +40,23 @@ export async function POST(request: Request) {
       service: "gmail",
       auth: {
         user: gmailUser,
-        pass: gmailPassword,
+        pass: gmailPassword.replace(/\s/g, ""),
       },
     });
 
     const numeroPedido = `PC27-${Date.now()}`;
 
     const detalle = `
-      Número de solicitud: ${numeroPedido}
-      Apoderado: ${nombreAdulto}
-      Niño o adolescente: ${nombreMenor}
-      Celular: ${telefono}
-      Correo: ${correo}
-      Producto: ${producto}
-      Talla: ${talla || "No aplica"}
-      Cantidad: ${cantidad}
-      Comentarios: ${notas || "Sin comentarios"}
-    `;
+Número de solicitud: ${numeroPedido}
+Apoderado: ${nombreAdulto}
+Niño o adolescente: ${nombreMenor}
+Celular: ${telefono}
+Correo: ${correo}
+Producto: ${producto}
+Talla: ${talla || "No aplica"}
+Cantidad: ${cantidad}
+Comentarios: ${notas || "Sin comentarios"}
+`;
 
     // Correo para coordinación
     await transporter.sendMail({
@@ -97,9 +97,11 @@ Primera Comunión 2027
     console.error("Error al procesar el pedido:", error);
 
     return NextResponse.json(
-      { error: "No pudimos enviar tu solicitud. Inténtalo nuevamente o contacta con coordinación." },
+      {
+        error:
+          "No pudimos enviar tu solicitud. Inténtalo nuevamente o contacta con coordinación.",
+      },
       { status: 500 }
     );
   }
 }
-
