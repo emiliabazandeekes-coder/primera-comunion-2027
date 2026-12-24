@@ -1,3 +1,4 @@
+
 {
   "name": "primera-comunion-2027",
   "version": "0.1.0",
@@ -8,15 +9,14 @@
     "start": "next start",
     "lint": "next lint"
   },
- "dependencies": {
-  "@supabase/ssr": "^0.6.1",
-  "@supabase/supabase-js": "^2.49.1",
-  "lucide-react": "^0.468.0",
-  "next": "^15.1.6",
-  "nodemailer": "^6.10.1",
-  "react": "^19.0.0",
-  "react-dom": "^19.0.0"
-}
+  "dependencies": {
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.49.1",
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.6",
+    "nodemailer": "^6.10.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
