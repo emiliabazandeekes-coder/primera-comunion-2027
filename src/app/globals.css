@@ -1539,8 +1539,9 @@ img {
 
 
 
+
 /* ==========================================
-   CALENDARIO 2027 - DISEÑO CORREGIDO
+   CALENDARIO 2027 - DISEÑO EQUILIBRADO
 ========================================== */
 
 .full-calendar-page {
@@ -1581,7 +1582,7 @@ img {
 .full-calendar-content {
   width: min(100%, 1500px);
   margin: 0 auto;
-  padding: 40px;
+  padding: 35px;
   background: #fffaf0;
   border: 1px solid #f1dfc4;
   border-radius: 30px;
@@ -1592,18 +1593,17 @@ img {
   display: none;
 }
 
-/* Distribución principal */
+/* DISTRIBUCIÓN PRINCIPAL */
 
 .calendar-layout {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 0.9fr);
+  grid-template-columns: minmax(0, 2.2fr) minmax(260px, 0.8fr);
   align-items: center;
-  justify-content: center;
-  gap: 35px;
+  gap: 25px;
 }
 
-/* Tabla grande */
+/* TABLA PRINCIPAL */
 
 .calendar-table-art {
   width: 100%;
@@ -1621,7 +1621,7 @@ img {
   object-fit: contain;
 }
 
-/* Columna derecha */
+/* COLUMNA LATERAL */
 
 .calendar-sidebar {
   width: 100%;
@@ -1630,12 +1630,13 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 25px;
+  gap: 18px;
 }
 
+/* LEYENDA Y FECHAS ESPECIALES */
+
 .calendar-legend-art,
-.calendar-holidays-art,
-.calendar-jesus-art {
+.calendar-holidays-art {
   width: 100%;
   display: flex;
   align-items: center;
@@ -1645,21 +1646,31 @@ img {
 .calendar-legend-art img,
 .calendar-holidays-art img {
   display: block;
-  width: 100%;
-  max-width: 100%;
+  width: 88%;
+  max-width: 330px;
   height: auto;
   object-fit: contain;
+}
+
+/* JESÚS ACOMPAÑANDO EL CALENDARIO */
+
+.calendar-jesus-art {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
 }
 
 .calendar-jesus-art img {
   display: block;
   width: 85%;
-  max-width: 400px;
+  max-width: 320px;
   height: auto;
   object-fit: contain;
 }
 
-/* Nota inferior */
+/* NOTA INFERIOR */
 
 .full-calendar-note {
   margin: 30px auto 25px;
@@ -1680,31 +1691,39 @@ img {
 ========================================== */
 
 @media (max-width: 950px) {
+
   .full-calendar-page {
     padding: 40px 20px 60px;
   }
 
   .full-calendar-content {
-    padding: 28px;
+    padding: 25px;
   }
 
   .calendar-layout {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 25px;
   }
 
   .calendar-table-art img {
     width: 100%;
-    max-width: 900px;
+    max-width: 850px;
   }
 
   .calendar-sidebar {
-    width: min(100%, 900px);
+    width: 100%;
+    max-width: 850px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 25px;
+    gap: 15px;
+  }
+
+  .calendar-legend-art img,
+  .calendar-holidays-art img {
+    width: 100%;
+    max-width: 360px;
   }
 
   .calendar-jesus-art {
@@ -1712,7 +1731,8 @@ img {
   }
 
   .calendar-jesus-art img {
-    max-width: 350px;
+    width: 55%;
+    max-width: 300px;
   }
 }
 
@@ -1721,6 +1741,7 @@ img {
 ========================================== */
 
 @media (max-width: 600px) {
+
   .full-calendar-page {
     padding: 30px 12px 45px;
   }
@@ -1743,24 +1764,33 @@ img {
   }
 
   .calendar-layout {
-    gap: 22px;
+    gap: 20px;
+  }
+
+  .calendar-table-art img {
+    width: 100%;
   }
 
   .calendar-sidebar {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 15px;
   }
 
   .calendar-legend-art,
   .calendar-holidays-art {
     width: 100%;
-    max-width: 480px;
+  }
+
+  .calendar-legend-art img,
+  .calendar-holidays-art img {
+    width: 90%;
+    max-width: 380px;
   }
 
   .calendar-jesus-art img {
     width: 75%;
-    max-width: 300px;
+    max-width: 280px;
   }
 
   .full-calendar-note {
