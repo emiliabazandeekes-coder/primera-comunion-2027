@@ -24,8 +24,6 @@ export default function CalendarioPage() {
 
         {/* BANNER SUPERIOR */}
         <div className="calendar-banner">
-          <img
-            src="/images/Catholic%20First%20Communion%20Banner.png"
             alt="Catequesis de Primera Comunión"
           />
         </div>
