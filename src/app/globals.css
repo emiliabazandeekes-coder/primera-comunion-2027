@@ -1763,3 +1763,62 @@ img {
     font-size: 12px;
   }
 }
+
+/* ========================================
+   AJUSTE DE TAMAÑO DEL CALENDARIO
+======================================== */
+
+.full-calendar-content {
+  max-width: 1500px;
+  padding: 25px;
+}
+
+.calendar-layout {
+  grid-template-columns: minmax(0, 2.3fr) minmax(260px, 0.9fr);
+  gap: 25px;
+  align-items: center;
+}
+
+.calendar-table-art {
+  width: 100%;
+}
+
+.calendar-table-art img {
+  width: 115%;
+  max-width: none;
+  height: auto;
+}
+
+.calendar-sidebar {
+  gap: 18px;
+}
+
+.calendar-legend-art img,
+.calendar-holidays-art img {
+  width: 100%;
+  height: auto;
+}
+
+/* Adaptación para tablets */
+@media (max-width: 950px) {
+  .calendar-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .calendar-table-art img {
+    width: 100%;
+    max-width: 900px;
+  }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+  .full-calendar-content {
+    padding: 12px;
+  }
+
+  .calendar-table-art img {
+    width: 100%;
+  }
+}
