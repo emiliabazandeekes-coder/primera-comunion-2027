@@ -1537,3 +1537,109 @@ img {
 #calendario > .pack-button {
   margin-top: 20px;
 }
+
+/* =================================
+   PÁGINA DEL CALENDARIO 2027
+================================= */
+
+.full-calendar-page {
+  min-height: 100vh;
+  padding: 65px 6% 80px;
+  background: var(--cream);
+}
+
+.full-calendar-header {
+  max-width: 850px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.full-calendar-header h1 {
+  margin: 12px 0;
+  color: var(--brown);
+  font-size: clamp(30px, 4vw, 46px);
+}
+
+.full-calendar-header p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.full-calendar-content {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #fffdf8;
+  border: 1px solid #f1dfc4;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px rgba(99, 41, 30, 0.07);
+  text-align: center;
+}
+
+.full-calendar-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: var(--brown);
+}
+
+.full-calendar-title h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.full-calendar-image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.full-calendar-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.full-calendar-note {
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.full-calendar-content .pack-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (max-width: 650px) {
+  .full-calendar-page {
+    padding: 40px 15px 55px;
+  }
+
+  .full-calendar-content {
+    padding: 15px;
+    border-radius: 18px;
+  }
+
+  .full-calendar-title h2 {
+    font-size: 19px;
+  }
+
+  .full-calendar-image {
+    overflow-x: auto;
+  }
+
+  .full-calendar-image img {
+    width: 100%;
+    min-width: 520px;
+  }
+}
