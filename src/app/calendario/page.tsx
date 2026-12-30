@@ -38,7 +38,7 @@ export default function CalendarioPage() {
           {/* TABLA DEL CALENDARIO */}
           <div className="calendar-table-art">
             <img
-              src="/images/Colorful%20Catechesis%20Calendar%20Table(1).png"
+              src="/images/Colorful%20Catechesis%20Calendar%20Table.png"
               alt="Programación de catequesis para niños de marzo a noviembre de 2027"
             />
           </div>
