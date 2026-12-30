@@ -23,10 +23,12 @@ export default function CalendarioPage() {
         </div>
 
         {/* BANNER SUPERIOR */}
-        <div className="calendar-banner">
-            alt="Catequesis de Primera Comunión"
-          />
-        </div>
+<div className="calendar-banner">
+  <img
+    src="/images/Catholic%20First%20Communion%20Banner.png"
+    alt="Catequesis de Primera Comunión"
+  />
+</div>
 
         {/* COMPOSICIÓN PRINCIPAL */}
         <div className="calendar-layout">
