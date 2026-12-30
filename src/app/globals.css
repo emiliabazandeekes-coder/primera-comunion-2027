@@ -1534,3 +1534,6 @@ img {
     font-size: 14px;
   }
 }
+#calendario > .pack-button {
+  margin-top: 20px;
+}
