@@ -29,7 +29,7 @@ const shortcuts = [
     icon: CalendarDays,
     title: "Calendario",
     text: "Fechas importantes del camino.",
-    href: "#calendario",
+    href: "/calendario",
     tone: "yellow",
   },
   {
@@ -74,10 +74,10 @@ export default function HomePage() {
               Tienda
             </Link>
 
-            <a href="#calendario">
+            <Link href="/calendario">
               <CalendarDays size={21} />
               Calendario
-            </a>
+            </Link>
 
             <a href="#galeria">
               <ImageIcon size={21} />
@@ -237,7 +237,7 @@ export default function HomePage() {
       {/* CALENDARIO Y GALERÍA */}
       <section className="lower-sections">
         <div id="calendario">
-          <span className="eyebrow">Organiza tu camino</span>
+          <span className="eyebrow">Revisa el camino</span>
           <h2>Calendario de catequesis</h2>
           <p>
             Consulta las fechas y actividades importantes
@@ -245,19 +245,24 @@ export default function HomePage() {
           </p>
 
           <div className="event-row">
+            <b>Enero – Febrero 2027</b>
+            <span>Inscripciones</span>
+          </div>
+
+          <div className="event-row">
             <b>Marzo 2027</b>
             <span>Inicio de catequesis</span>
           </div>
 
           <div className="event-row">
-            <b>Octubre 2027</b>
-            <span>Jornada familiar</span>
+            <b>Noviembre 2027</b>
+            <span>Ceremonias</span>
           </div>
 
-          <div className="event-row">
-            <b>Noviembre 2027</b>
-            <span>Preparación final</span>
-          </div>
+          <Link className="pack-button" href="/calendario">
+            Ver calendario completo
+            <ArrowRight size={20} />
+          </Link>
         </div>
 
         <div id="galeria">
