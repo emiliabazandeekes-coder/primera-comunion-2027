@@ -20,7 +20,6 @@ export default function CalendarioPage() {
       {/* CALENDARIO */}
       <section className="full-calendar-content">
         <div className="full-calendar-title">
-          <CalendarDays size={25} />
         </div>
 
         {/* BANNER SUPERIOR */}
