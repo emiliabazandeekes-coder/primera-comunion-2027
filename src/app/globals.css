@@ -1539,25 +1539,78 @@ img {
 
 
 
-/* ========================================
-   CALENDARIO 2027 - TAMAÑO Y DISTRIBUCIÓN
-======================================== */
+/* ==========================================
+   CALENDARIO 2027 - DISEÑO CORREGIDO
+========================================== */
+
+.full-calendar-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 55px 30px 75px;
+  background: var(--cream);
+  color: var(--brown);
+}
+
+.full-calendar-header {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.full-calendar-header .eyebrow {
+  margin-bottom: 12px;
+}
+
+.full-calendar-header h1 {
+  margin: 12px 0;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.15;
+  font-weight: 900;
+  color: var(--brown);
+}
+
+.full-calendar-header p {
+  max-width: 750px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
 
 .full-calendar-content {
-  width: min(1500px, 100%);
-  padding: 30px;
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  padding: 40px;
+  background: #fffaf0;
+  border: 1px solid #f1dfc4;
+  border-radius: 30px;
+  box-shadow: 0 12px 35px rgba(99, 41, 30, 0.07);
 }
 
-.calendar-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(280px, 0.85fr);
-  align-items: center;
-  gap: 28px;
+.full-calendar-title {
+  display: none;
 }
+
+/* Distribución principal */
+
+.calendar-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 0.9fr);
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+}
+
+/* Tabla grande */
 
 .calendar-table-art {
   width: 100%;
   min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .calendar-table-art img {
@@ -1565,57 +1618,153 @@ img {
   width: 100%;
   max-width: 100%;
   height: auto;
+  object-fit: contain;
 }
+
+/* Columna derecha */
 
 .calendar-sidebar {
   width: 100%;
   min-width: 0;
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.calendar-legend-art,
+.calendar-holidays-art,
+.calendar-jesus-art {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .calendar-legend-art img,
 .calendar-holidays-art img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
+  object-fit: contain;
 }
 
 .calendar-jesus-art img {
+  display: block;
   width: 85%;
-  max-width: 380px;
+  max-width: 400px;
   height: auto;
+  object-fit: contain;
 }
 
-/* TABLETS */
+/* Nota inferior */
+
+.full-calendar-note {
+  margin: 30px auto 25px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.full-calendar-content > .pack-button {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
 @media (max-width: 950px) {
+  .full-calendar-page {
+    padding: 40px 20px 60px;
+  }
+
+  .full-calendar-content {
+    padding: 28px;
+  }
+
   .calendar-layout {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 30px;
   }
 
   .calendar-table-art img {
     width: 100%;
+    max-width: 900px;
   }
 
   .calendar-sidebar {
+    width: min(100%, 900px);
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
+    gap: 25px;
   }
 
   .calendar-jesus-art {
     grid-column: 1 / -1;
   }
+
+  .calendar-jesus-art img {
+    max-width: 350px;
+  }
 }
 
-/* CELULARES */
+/* ==========================================
+   CELULARES
+========================================== */
+
 @media (max-width: 600px) {
+  .full-calendar-page {
+    padding: 30px 12px 45px;
+  }
+
+  .full-calendar-header {
+    margin-bottom: 25px;
+  }
+
+  .full-calendar-header h1 {
+    font-size: 30px;
+  }
+
+  .full-calendar-header p {
+    font-size: 14px;
+  }
+
   .full-calendar-content {
-    padding: 12px;
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .calendar-layout {
+    gap: 22px;
   }
 
   .calendar-sidebar {
     display: flex;
     flex-direction: column;
+    gap: 18px;
+  }
+
+  .calendar-legend-art,
+  .calendar-holidays-art {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .calendar-jesus-art img {
+    width: 75%;
+    max-width: 300px;
+  }
+
+  .full-calendar-note {
+    font-size: 12px;
+    margin-top: 20px;
   }
 }
