@@ -8,6 +8,7 @@ import {
   Image as ImageIcon,
   Mail,
   ShoppingBag,
+  Users,
 } from "lucide-react";
 
 const shortcuts = [
@@ -64,11 +65,6 @@ export default function HomePage() {
               Inicio
             </Link>
 
-            <a href="#programa">
-              <BookOpen size={21} />
-              Nuestro Programa
-            </a>
-
             <Link href="/tienda">
               <ShoppingBag size={21} />
               Tienda
@@ -83,6 +79,11 @@ export default function HomePage() {
               <ImageIcon size={21} />
               Galería
             </a>
+
+            <Link href="/comunidad">
+              <Users size={21} />
+              Comunidad
+            </Link>
 
             <a href="#contacto">
               <Mail size={21} />
