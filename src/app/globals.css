@@ -1798,3 +1798,91 @@ img {
     margin-top: 20px;
   }
 }
+
+/* ==========================================
+   AJUSTE FINAL: CALENDARIO MÁS GRANDE
+========================================== */
+
+.calendar-layout {
+  grid-template-columns: minmax(0, 3fr) minmax(220px, 0.75fr);
+  gap: 18px;
+  align-items: center;
+}
+
+/* Tabla: más grande y legible */
+.calendar-table-art {
+  width: 100%;
+  justify-content: center;
+}
+
+.calendar-table-art img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Elementos laterales: tamaño equilibrado */
+.calendar-sidebar {
+  width: 100%;
+  gap: 12px;
+}
+
+.calendar-legend-art img,
+.calendar-holidays-art img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Jesús acompaña la composición */
+.calendar-jesus-art img {
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Ajustes para tablets */
+@media (max-width: 950px) {
+  .calendar-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .calendar-table-art img {
+    max-width: 900px;
+  }
+
+  .calendar-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .calendar-jesus-art {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Ajustes para celulares */
+@media (max-width: 600px) {
+  .calendar-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .calendar-table-art img {
+    width: 100%;
+  }
+
+  .calendar-legend-art img,
+  .calendar-holidays-art img {
+    max-width: 380px;
+  }
+
+  .calendar-jesus-art img {
+    max-width: 280px;
+  }
+}
